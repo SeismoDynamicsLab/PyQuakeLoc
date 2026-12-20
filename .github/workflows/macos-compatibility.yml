@@ -22,10 +22,13 @@ jobs:
       MPLBACKEND: Agg
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
-      XDG_CONFIG_HOME: ${{ runner.temp }}/pyquakeloc-config
-      XDG_CACHE_HOME: ${{ runner.temp }}/pyquakeloc-cache
     steps:
       - uses: actions/checkout@v4
+      - name: Configure isolated directories
+        shell: bash
+        run: |
+          echo "XDG_CONFIG_HOME=$RUNNER_TEMP/pyquakeloc-config" >> "$GITHUB_ENV"
+          echo "XDG_CACHE_HOME=$RUNNER_TEMP/pyquakeloc-cache" >> "$GITHUB_ENV"
       - name: Check runner architecture
         run: |
           uname -a

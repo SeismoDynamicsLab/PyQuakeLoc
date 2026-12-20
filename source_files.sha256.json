@@ -1,6 +1,6 @@
 {
   ".gitattributes": "2e1a31586db44d6289f474efb3cd829b9b3c3bf2e6daec9c3fe2fcfa421ebc82",
-  ".github/workflows/macos-compatibility.yml": "65998e7568fae9c408516214703a99e0ee3ab7b9c55e179f110789acd81bbd34",
+  ".github/workflows/macos-compatibility.yml": "83d4d1d6deebe2e87116401325b2f67fb9a2e8a936d1d35534a463446003e1ed",
   ".gitignore": "7d272127f7585c89a13e99174f5ff5262db67d1f92141bc8c60e7b390d173403",
   "CITATION.cff": "2f22064539ecb72e509c90740497d96c88085dc4c657a9f00c98d65d6d0d92cf",
   "LICENSE": "6a81e069d280e54ec8d61bb338ea7cd1556470462140e0d3051fe95afb4d53b2",
