@@ -83,7 +83,17 @@ if [[ "$mode" == new ]]; then
    fi
   fi
  fi
- if [[ -x "$environment_dir/bin/python" ]] && "$environment_dir/bin/python" -E -s -c 'import sys;raise SystemExit(0 if sys.version_info[:2]==(3,12) else 1)'; then
+ native_packages=('python=3.12' pip)
+ need_qt=false
+ if [[ "$platform_subdir" == linux-aarch64 ]]; then
+  # PyPI lacks a matching PyQt5 wheel. Repair incomplete managed installs too.
+  native_packages+=('pyqt=5.15')
+  if [[ -f "$environment_dir/.pyquakeloc-online" && -d "$environment_dir/conda-meta" ]] &&
+     ! "$environment_dir/bin/python" -I -c 'from PyQt5 import QtWidgets' 2>/dev/null; then
+   need_qt=true
+  fi
+ fi
+ if [[ "$need_qt" == false && -x "$environment_dir/bin/python" ]] && "$environment_dir/bin/python" -E -s -c 'import sys;raise SystemExit(0 if sys.version_info[:2]==(3,12) else 1)'; then
   printf 'Reusing installed environment: %s\n' "$environment_dir"
   selected_python="$environment_dir/bin/python"
  elif [[ "$verify_only" == true ]]; then
@@ -172,7 +182,7 @@ if [[ "$mode" == new ]]; then
   action=create
   if [[ -d "$environment_dir/conda-meta" ]]; then action=install;fi
   printf 'Python source: %s\n' "$active_channel"
-  if MAMBA_REMOTE_CONNECT_TIMEOUT_SECS=10 MAMBA_REMOTE_MAX_RETRIES=1 MAMBA_REMOTE_BACKOFF_FACTOR=1 MAMBA_USE_SHARDED_REPODATA=false MAMBA_REPODATA_USE_ZST=true install_run "[2/5] Python" python "$report_dir/python-source-$attempt.log" '' "$micromamba" --root-prefix "$cache_dir/root" "$action" --yes --prefix "$environment_dir" --override-channels --channel "$active_channel" --log-level info 'python=3.12' pip; then
+  if MAMBA_REMOTE_CONNECT_TIMEOUT_SECS=10 MAMBA_REMOTE_MAX_RETRIES=1 MAMBA_REMOTE_BACKOFF_FACTOR=1 MAMBA_USE_SHARDED_REPODATA=false MAMBA_REPODATA_USE_ZST=true install_run "[2/5] Python" python "$report_dir/python-source-$attempt.log" '' "$micromamba" --root-prefix "$cache_dir/root" "$action" --yes --prefix "$environment_dir" --override-channels --channel "$active_channel" --log-level info "${native_packages[@]}"; then
    break
   else
    status=$?

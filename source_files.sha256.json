@@ -26,7 +26,7 @@
   "Start-PyQuakeLoc": "223c5ca7f4c3e1e6ec26ec34097f7c797c818a405768a5c6325284b8ecedf6cc",
   "Start-PyQuakeLoc.command": "f7a647ec7e65112d84c946a1b1d74474c2acd2af0f12a49b13861460c7458ba2",
   "ci/check_macos_gui.sh": "697e48439227cc191bf1a53680e91360b1118454c4f315837957503c5400fb30",
-  "ci/install_online.py": "7d74d25eb044d611a1409522f2de8afa21f41be57a806cdc70d2f4deb20d891e",
+  "ci/install_online.py": "f06c5f4ec5e5b3dcfc360f503842ce245e01e79a6aae87abbef3d802de5dbc8d",
   "ci/probe.py": "1250c12fbbae3847f862e5efd1463af52e8c820c1110392aa5805ca2a32c439f",
   "config/advanced.yaml": "3836bc469a06aebb5f55abf2641d12bac55ebfa0de3d5c6cb9c638488b859f24",
   "config/basic.yaml": "684e12e8cc3c3ec152a63fece05b2e37aeac38859f7f3d54a31383b72209951f",
@@ -229,7 +229,7 @@
   "requirements-verified.txt": "ac9b73cc45a1103808fd617fc39c47e9e01bf2ea600a4251ae3902bc3d019ad1",
   "requirements.txt": "eb8375e8051d167f031460c361aecff5d277a90b8b3a1e17cba178d7b56925b5",
   "results/README.md": "66c9e31eefbed77899e3ed083ddc618f386387c8229e88fca9f442de0164c543",
-  "setup_online.sh": "39143b5888eee5c8ff51b9438c5f7d64e8ce4e5a0810f1e7bb1c5cb09f2f2275",
+  "setup_online.sh": "ba219c1d92a3b07295bcad573c774606ef2dc0c313f99c98198667c73b36a940",
   "start_launcher.sh": "22c9d562b8314a9fb5c03db430c38fd1e40ddb4027e05aa30a6f1d524ed7b6a6",
   "start_terminal.sh": "9d493d3750dc3312c3a878533b03a744dc3098f94c684eba1bd037989b433556",
   "start_terminal_large.sh": "1fa3515d55210157528d2482783c64cb206b084f75acb5cc7180c355a3eab106"

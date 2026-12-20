@@ -1,5 +1,6 @@
 """Install native online dependencies into an explicitly selected Python 3.12."""
 from pathlib import Path
+import contextlib, shutil, tempfile
 import argparse, hashlib, importlib.metadata as md, json, os, platform, subprocess, sys, sysconfig, time
 ROOT=Path(__file__).resolve().parents[1]
 p=argparse.ArgumentParser();p.add_argument('--report',type=Path,default=ROOT/'test-results/online-install');p.add_argument('--index-url',default='https://pypi.org/simple',help='Optional online package index');p.add_argument('--verify-only',action='store_true',help='Verify and bind an installed environment without pip or downloads');a=p.parse_args()
@@ -8,6 +9,48 @@ a.report.mkdir(parents=True,exist_ok=True)
 report={'verification_only':a.verify_only,'system':platform.system(),'machine':platform.machine(),'python':sys.executable,'python_version':platform.python_version(),'started':time.time(),'commands':[],'passed':False,'macos_runtime_validated':False}
 sys.path.insert(0,str(ROOT/'launcher'))
 from install_progress import Activity,run_logged
+
+@contextlib.contextmanager
+def native_build_options():
+    """Keep build workarounds local to the dependency installation subprocess."""
+    with contextlib.ExitStack() as cleanup:
+        options = []
+        if platform.system() == 'Linux' and platform.machine().lower() in ('arm64', 'aarch64'):
+            # Pyrocko imports pkg_resources in its isolated source build.
+            constraint = a.report / 'build-constraints.txt'
+            constraint.write_text('setuptools>=68,<82\n')
+            options = ['--build-constraint', constraint]
+        if ' ' in sys.base_prefix:
+            # Conda embeds an unquoted -isystem prefix in Python's compiler flags.
+            # Reassemble only the exact prefix split by setuptools.
+            folder = Path(cleanup.enter_context(tempfile.TemporaryDirectory()))
+            tools = ('clang', 'clang++') if platform.system() == 'Darwin' else ('gcc', 'g++', 'cc', 'c++')
+            for tool in tools:
+                compiler = shutil.which(tool)
+                if not compiler:
+                    continue
+                wrapper = folder / tool
+                wrapper.write_text(
+                    '#!/usr/bin/python3\nimport os, sys\n'
+                    f'compiler = {compiler!r}\nprefix = {sys.base_prefix!r}\n'
+                    'args = sys.argv[1:]\n'
+                    'for suffix in ("/include", "/lib", "/compiler_compat"):\n'
+                    '    path = prefix + suffix\n'
+                    '    parts = path.split()\n'
+                    '    for i in range(len(args) - 1, -1, -1):\n'
+                    '        if args[i].endswith(parts[0]) and args[i+1:i+len(parts)] == parts[1:]:\n'
+                    '            args[i:i+len(parts)] = [args[i][:-len(parts[0])] + path]\n'
+                    'os.execv(compiler, [compiler] + args)\n'
+                )
+                wrapper.chmod(0o700)
+                # Some build backends invoke the configured compiler by absolute path.
+                variable = {'gcc': 'CC', 'g++': 'CXX'}.get(tool)
+                if variable and variable not in os.environ:
+                    os.environ[variable] = tool
+                    cleanup.callback(os.environ.pop, variable, None)
+            cleanup.callback(os.environ.__setitem__, 'PATH', os.environ['PATH'])
+            os.environ['PATH'] = str(folder) + os.pathsep + os.environ['PATH']
+        yield options
 
 def run(args,label):
     cmd=[str(x) for x in args];report['commands'].append(cmd)
@@ -32,7 +75,7 @@ try:
     except (ImportError,OSError,RuntimeError,ValueError):pass
     if already_ready:print('Dependencies already satisfy the requirements; verification only.',flush=True)
     if not a.verify_only and not already_ready:
-        run([sys.executable,'-m','pip','install','--prefer-binary',*network,*source,'pip>=24','setuptools>=68,<82','wheel','packaging'],'[3/5] Install tools')
+        run([sys.executable,'-m','pip','install','--prefer-binary',*network,*source,'pip>=25.3' if platform.system()=='Linux' and platform.machine().lower() in ('arm64','aarch64') else 'pip>=24','setuptools>=68,<82','wheel','packaging'],'[3/5] Install tools')
         from packaging.requirements import Requirement
         req=Requirement('torch>=2.2,<3')
         try:torch_ok=req.specifier.contains(md.version('torch'))
@@ -40,7 +83,8 @@ try:
         if not torch_ok and platform.system()=='Linux' and platform.machine().lower() in ('x86_64','amd64'):
             run([sys.executable,'-m','pip','install','--prefer-binary',*network,'--index-url','https://download.pytorch.org/whl/cpu',str(req)],'[3/5] PyTorch')
         # macOS uses its own PyPI wheels. No Linux version lock, +cpu pin or offline wheels.
-        run([sys.executable,'-m','pip','install','--prefer-binary',*network,*source,'--report',a.report/'pip-install.json','-r',ROOT/'requirements-complete.txt'],'[3/5] Dependencies')
+        with native_build_options() as options:
+            run([sys.executable,'-m','pip','install','--prefer-binary',*network,*source,*options,'--report',a.report/'pip-install.json','-r',ROOT/'requirements-complete.txt'],'[3/5] Dependencies')
         (a.report/'pip-freeze.txt').write_text(subprocess.check_output([sys.executable,'-m','pip','freeze'],text=True))
     sys.path[:0]=[str(ROOT),str(ROOT/'launcher')]
     import environment
