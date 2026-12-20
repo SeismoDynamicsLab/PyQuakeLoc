@@ -1,0 +1,14 @@
+# Direct dependencies present during the 2026-10-23 verification (Python 3.12).
+# This is a tested-version constraint list, not a full transitive lockfile.
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.13.1
+PyYAML==6.0.1
+jsonschema==4.23.0
+obspy==1.4.2
+pyproj==3.7.1
+pyocto==0.1.8
+pyrocko==2025.1.21
+tqdm==4.66.5
+matplotlib==3.9.2
+utm==0.8.1

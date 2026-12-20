@@ -1,0 +1,236 @@
+{
+  "policy": "Third-party executable code preserved; owner-authored absolute-location changes are explicitly recorded per file.",
+  "files": [
+    {
+      "original_path": "2_pick/run_phasenet.sh",
+      "path": "pyquakeloc/engines/2_pick/run_phasenet.sh",
+      "original_sha256": "60855b886a04ec0b8fd5c15df8458be4dfec96e641bb9ce6d208531caf809c3e",
+      "sha256": "60855b886a04ec0b8fd5c15df8458be4dfec96e641bb9ce6d208531caf809c3e",
+      "executable_bytes_equal": true
+    },
+    {
+      "original_path": "2_pick/run_phasenet_chunked.py",
+      "path": "pyquakeloc/engines/2_pick/run_phasenet_chunked.py",
+      "original_sha256": "0072fa47ed41ec7e5d189cea14e7b62331669e8b9da607d8e533564efc196c44",
+      "sha256": "0072fa47ed41ec7e5d189cea14e7b62331669e8b9da607d8e533564efc196c44",
+      "numerical_ast_sha256": "ec5823db09d3f5b14b6eb89361ef81696c6c5fadd935e6db2b60062d3bad6fe5",
+      "numerical_ast_equal": true
+    },
+    {
+      "original_path": "2_pick/run_picker.py",
+      "path": "pyquakeloc/engines/2_pick/run_picker.py",
+      "original_sha256": "667a62aba07167d9ff74ebd56caa30f64c66b2fa5c286800bf1d77916b5a3410",
+      "sha256": "99e6d7f5c8fb0a34078a6cbd8ccbb332c21dc13aa4322027dd93e8635070831b",
+      "numerical_ast_sha256": "ae72fdaa1bbc71f43d59002338420b1ef3a9b395b98d7c99beeb1eb240f6617e",
+      "numerical_ast_equal": true
+    },
+    {
+      "original_path": "2_pick/run_seisbench.py",
+      "path": "pyquakeloc/engines/2_pick/run_seisbench.py",
+      "original_sha256": "89237a2c7f346190d62a3917d04740557b6e8c9638f991b31f99bfe6ce19fa3d",
+      "sha256": "2560e3e0e6af84036b5e52bb67c32534b35b38b02b21083d29cbb902347887eb",
+      "numerical_ast_sha256": "db81bd2240290f9964d1ef6a09dd0de41b9601b68a1c8eb5156d472b4143c3b5",
+      "numerical_ast_equal": false,
+      "release_note": "Select native PyTorch CPU LSTM kernels on macOS."
+    },
+    {
+      "original_path": "3_associate/associate_gamma.py",
+      "path": "pyquakeloc/engines/3_associate/associate_gamma.py",
+      "original_sha256": "ca9988330e7e44e677c9e429ed2683f588b667cd6fda767856e3d0834d027bb1",
+      "sha256": "06a489706eb4af5ea4ce662a4dfb09db42750a1b77f866d0f0ff30ab68827b0f",
+      "numerical_ast_sha256": "48f3bda054c47056b5cb2a56b74216a13267746f03c74a9005e1801eaa86a9c3",
+      "numerical_ast_equal": true
+    },
+    {
+      "original_path": "3_associate/pick_utils.py",
+      "path": "pyquakeloc/engines/3_associate/pick_utils.py",
+      "original_sha256": "8072c32c12224ba003baf7ccf75d46a97aa6a7a5525b725f12421a7125a2eb74",
+      "sha256": "8072c32c12224ba003baf7ccf75d46a97aa6a7a5525b725f12421a7125a2eb74",
+      "numerical_ast_sha256": "141aec06759141420e03cd61e74072fbffadc35eb5a8fb10e04919a37061e4d7",
+      "numerical_ast_equal": true
+    },
+    {
+      "original_path": "3_associate/asso.py",
+      "path": "pyquakeloc/engines/3_associate/asso.py",
+      "original_sha256": "66a9be14f6270963e55783e5fc39b6d0ec568c0d480bdeb7a7dda24f2d08953e",
+      "sha256": "60d26ce587f28b27481569ebcbc19540f57446c8e60a5e8c6c8deb7026d12f34",
+      "numerical_ast_sha256": "ef70dd9e5296f83e931bed4b5cafcde73eb5eae14383b6708629689805c2fe1e",
+      "numerical_ast_equal": true
+    },
+    {
+      "original_path": "3_associate/velocity_models/mendocino_nby.pkl",
+      "path": "pyquakeloc/resources/models/mendocino_nby.pkl",
+      "original_sha256": "a15e7e0a55778633057910e22d69ee622c2b7b17a068258572262add6defe601",
+      "sha256": "a15e7e0a55778633057910e22d69ee622c2b7b17a068258572262add6defe601",
+      "bytes_equal": true
+    },
+    {
+      "original_path": "3_associate/velocity_models/template_1d.model.yaml",
+      "path": "pyquakeloc/resources/models/template_1d.model.yaml",
+      "original_sha256": "52d6ce01ca986b713c323d17bc91fc2d82d4074d1f20599ed5869f355dde60c2",
+      "sha256": "52d6ce01ca986b713c323d17bc91fc2d82d4074d1f20599ed5869f355dde60c2",
+      "bytes_equal": true
+    },
+    {
+      "original_path": "3_associate/velocity_models/FORMAT.md",
+      "path": "pyquakeloc/resources/models/FORMAT.md",
+      "original_sha256": "a666086d776447199b22bbd7013780148d40ba7c97f58a054e3f8145e970a54e",
+      "sha256": "a666086d776447199b22bbd7013780148d40ba7c97f58a054e3f8145e970a54e",
+      "bytes_equal": true
+    },
+    {
+      "original_path": "3_associate/velocity_models/build_1d_tt.py",
+      "path": "pyquakeloc/engines/3_associate/velocity_models/build_1d_tt.py",
+      "original_sha256": "dae8656ee636a1d1491155b100d1c41a562345604d1522b95233f67551c14256",
+      "sha256": "dae8656ee636a1d1491155b100d1c41a562345604d1522b95233f67551c14256",
+      "numerical_ast_sha256": "f7fa5e4fdb2fc56aa471958fa43157030db74f2b46aecacdc436a626ede9db45",
+      "numerical_ast_equal": true
+    },
+    {
+      "original_path": "3_associate/velocity_models/mendocino_nby.crt",
+      "path": "pyquakeloc/resources/models/mendocino_nby.crt",
+      "original_sha256": "58d7e86379e5e84926ce8209ecc8aadf7fa4592db88a97934a41b89318e8b3d0",
+      "sha256": "58d7e86379e5e84926ce8209ecc8aadf7fa4592db88a97934a41b89318e8b3d0",
+      "bytes_equal": true
+    },
+    {
+      "original_path": "5_relocate/LICENSE.relocDD-py.txt",
+      "path": "pyquakeloc/engines/5_relocate/LICENSE.relocDD-py.txt",
+      "original_sha256": "8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b",
+      "sha256": "8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b",
+      "bytes_equal": true
+    },
+    {
+      "original_path": "5_relocate/run_cc_new_assoc.py",
+      "path": "pyquakeloc/engines/5_relocate/run_cc_new_assoc.py",
+      "original_sha256": "24950e9c567f02ad968f6bf929cb3ee49145be0bf5bde5a48dd380fc237be2c5",
+      "sha256": "68dd1357b60e37a9b43e806706d592f3feb60490e01ae9d596df3bca5488b4cc",
+      "numerical_ast_sha256": "fcabd88188d99c3aa649de413e528c2f961e30ebce4a7b79c6c0ed9f779b92bc",
+      "numerical_ast_equal": true
+    },
+    {
+      "original_path": "5_relocate/UPSTREAM_RELOCDD.json",
+      "path": "pyquakeloc/engines/5_relocate/UPSTREAM_RELOCDD.json",
+      "original_sha256": "4957a6aa0bf135ad9982199f1dbec54229a4c1f71035e84469477c5ca34ad4e3",
+      "sha256": "1cd2e0f87275e18574c7050e48e710a5d2ea5ca6ffeab9fba1e5f037162513f5",
+      "bytes_equal": true,
+      "release_note": "Removed local backup path from historical receipt."
+    },
+    {
+      "original_path": "5_relocate/run_new_assoc_cc.inp",
+      "path": "pyquakeloc/engines/5_relocate/run_new_assoc_cc.inp",
+      "original_sha256": "670cecd1cd8e233a8fca594159fc8f53ceef8f88c0c343fc7d72bc3c93606cf7",
+      "sha256": "670cecd1cd8e233a8fca594159fc8f53ceef8f88c0c343fc7d72bc3c93606cf7",
+      "bytes_equal": true
+    },
+    {
+      "original_path": "5_relocate/run_relocate.py",
+      "path": "pyquakeloc/engines/5_relocate/run_relocate.py",
+      "original_sha256": "657fd388c5fb15de010ae3583431db0c0a1313a8a205185f9cdb014194e300af",
+      "sha256": "cc497652d6cebb7074cc70bb88554dfdf3a13df47a684668fc1e86eb591c54f9",
+      "numerical_ast_sha256": "0a576d53895c927416ca3c7be25c54ba19d2de369a5a3aa2bc6f39ea1a16cb74",
+      "numerical_ast_equal": true
+    },
+    {
+      "original_path": "5_relocate/inputs/ph2dt.inp",
+      "path": "pyquakeloc/engines/5_relocate/inputs/ph2dt.inp",
+      "original_sha256": "70202fb1ef9b7ba7be2f67154ed3ea6feef232cbe68385b075851f34cddb79cb",
+      "sha256": "70202fb1ef9b7ba7be2f67154ed3ea6feef232cbe68385b075851f34cddb79cb",
+      "bytes_equal": true
+    },
+    {
+      "original_path": "5_relocate/inputs/hypoDD.inp",
+      "path": "pyquakeloc/engines/5_relocate/inputs/hypoDD.inp",
+      "original_sha256": "957590ce2a28071e5a950c3f691dc0a4f310ff30dc269bcec5d7a09d3a7a7413",
+      "sha256": "957590ce2a28071e5a950c3f691dc0a4f310ff30dc269bcec5d7a09d3a7a7413",
+      "bytes_equal": true
+    },
+    {
+      "original_path": "5_relocate/dd/必要文件.py",
+      "path": "pyquakeloc/engines/5_relocate/dd/prepare_inputs.py",
+      "original_sha256": "d00610989fa2d2cf64a90480bdc03f615271410a310eeb4af632f3b6ce647484",
+      "sha256": "d71dd86af8cb79dec6e264564867001874eaabe9f1f7ce7a464163f1c28f42e5",
+      "numerical_ast_sha256": "89b0da5472ad56779f9ea7e215e1d98f8d0a6a3fd0f9646967cac62c2a44d8e6",
+      "numerical_ast_equal": true
+    },
+    {
+      "original_path": "5_relocate/dd/cc.py",
+      "path": "pyquakeloc/engines/5_relocate/dd/cc.py",
+      "original_sha256": "6a4eb393592d511c5ff2b0f4239afb9acbf61e3bdfe4bc79a7f7852c92a481d2",
+      "sha256": "4c16b513ef2b613575b5663a96e604c0a90f7f53230a2a33aa867b107789e8d1",
+      "numerical_ast_sha256": "bc979d824c52b0a81de2e232719e60a48410016e6619eb0e139df37d70140e5a",
+      "numerical_ast_equal": true
+    },
+    {
+      "original_path": "6_magnitude/md.py",
+      "path": "pyquakeloc/engines/6_magnitude/md.py",
+      "original_sha256": "71e651d99efe667a3329b701d7506dce3bf6839743690b97b958a9199e395a75",
+      "sha256": "b13f9948009ffccaf973c5704b3dcaf64b749fb52484f11faf47be7a4515a2ec",
+      "numerical_ast_sha256": "5302af56f6fc041b278dea972f0f2482d6aeeab304399604f31240e20af19124",
+      "numerical_ast_equal": true
+    },
+    {
+      "original_path": "6_magnitude/run_magnitude.py",
+      "path": "pyquakeloc/engines/6_magnitude/run_magnitude.py",
+      "original_sha256": "1a3946199ddce62d7bafaf0daef91288281ac8c687f851c98c27438563aede53",
+      "sha256": "e26ec0c7b47bdd0e7955c195a82bcb6219a265a218310e32279efc672731c007",
+      "numerical_ast_sha256": "3d6093871b9abef4c5eecb578c5493dc93eb1f3a8f67dd7194196e45a523c892",
+      "numerical_ast_equal": true
+    },
+    {
+      "original_path": "6_magnitude/download_responses.py",
+      "path": "pyquakeloc/engines/6_magnitude/download_responses.py",
+      "original_sha256": "2b722b38d68ef67e2352715baa97d4711eab5e397a271e4237d46fab6d1145fe",
+      "sha256": "2b722b38d68ef67e2352715baa97d4711eab5e397a271e4237d46fab6d1145fe",
+      "numerical_ast_sha256": "6e164cb58d0cd9e7aacb6389bb084f38012fff4805bf249e69bf83d981ba38bd",
+      "numerical_ast_equal": true
+    },
+    {
+      "original_path": "6_magnitude/merge_relocated.py",
+      "path": "pyquakeloc/engines/6_magnitude/merge_relocated.py",
+      "original_sha256": "f7592b2fa42b9f48e9293d25b408213d6f538fd1c2522000a3d00d00b64d55de",
+      "sha256": "f7592b2fa42b9f48e9293d25b408213d6f538fd1c2522000a3d00d00b64d55de",
+      "numerical_ast_sha256": "9395ffc38223f482161ea8dfb6c08449a6a42127de48b3e766aa0d7fcf2e58b7",
+      "numerical_ast_equal": true
+    },
+    {
+      "original_path": "6_magnitude/stations_response_mendocino.xml",
+      "path": "pyquakeloc/resources/responses/mendocino.xml",
+      "original_sha256": "5f015e26ea878a37e9f0c7ab50375428564eecc00bd2f181da2d402c2e3060a0",
+      "sha256": "5f015e26ea878a37e9f0c7ab50375428564eecc00bd2f181da2d402c2e3060a0",
+      "bytes_equal": true
+    },
+    {
+      "original_path": "6_magnitude/md_config.py",
+      "path": "pyquakeloc/engines/6_magnitude/md_config.py",
+      "original_sha256": "c8ff619adcc66a4e30f71ba263ecec2bafb21e74e6c0ee01ff0e713a823bc6cc",
+      "sha256": "c8ff619adcc66a4e30f71ba263ecec2bafb21e74e6c0ee01ff0e713a823bc6cc",
+      "numerical_ast_sha256": "c9192c1a4e81b13878740063f076ab98309a6d123e61920d98d0f26fc11ffdf3",
+      "numerical_ast_equal": true
+    },
+    {
+      "original_path": "6_magnitude/震级.py",
+      "path": "pyquakeloc/engines/6_magnitude/local_magnitude.py",
+      "original_sha256": "d3064a0d252cb6ec7edaa1b29aeedf3a15c31e441c3e576f451ecfd7dd550ec6",
+      "sha256": "d3064a0d252cb6ec7edaa1b29aeedf3a15c31e441c3e576f451ecfd7dd550ec6",
+      "numerical_ast_sha256": "466c6b9a25cc719bfeb2a96d647bdfe712cfb2e956237238134afd91beca33fe",
+      "numerical_ast_equal": true
+    },
+    {
+      "original_path": "7_bootstrap/run_bootstrap.py",
+      "path": "pyquakeloc/engines/7_bootstrap/run_bootstrap.py",
+      "original_sha256": "5eaf7dd504414202516e3a7efbef97bf767b88be65782dc3855b9454dbd79eb6",
+      "sha256": "89de4639e36f2effeadf7f09e86f070bb7dfcd422080360711ead6ec9e3f39d0",
+      "numerical_ast_sha256": "fdfad8941e90c5cbe8daac062daa223856e4cd6fefe27511081476d7ec560e17",
+      "numerical_ast_equal": true
+    },
+    {
+      "original_path": "4_absolute/analyze_uncertainty.py",
+      "path": "pyquakeloc/engines/4_absolute/analyze_uncertainty.py",
+      "original_sha256": "18150f793b18ee4450e79567f5bb952854acf73bfd0f4414bca9aedd047530a7",
+      "sha256": "18150f793b18ee4450e79567f5bb952854acf73bfd0f4414bca9aedd047530a7",
+      "numerical_ast_sha256": "5803d4875c112a55e6cab90d2ba3b246e3c53efd49f29e8e2fb1f0272b551660",
+      "numerical_ast_equal": true
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+region:
+  name: replace_me
+  code: ReplaceMe
+  center:
+    latitude: 0.0
+    longitude: 0.0
+  search_radius_km: 50.0
+  station_radius_km: 150.0
+  depth_range_km:
+  - 0.0
+  - 30.0
+velocity_model:
+  manifest_file: resources/models/template_1d.model.yaml
+download:
+  networks:
+  - '*'

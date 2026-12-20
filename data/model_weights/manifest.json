@@ -1,0 +1,23 @@
+{
+  "format": "pyquakeloc.model-cache.1",
+  "models": [
+    {
+      "model": "PhaseNet",
+      "pretrained": "stead",
+      "version": "2"
+    },
+    {
+      "model": "OBSTransformer",
+      "pretrained": "obst2024",
+      "version": "1",
+      "source": "https://seisbench.gfz.de/mirror/models/v3/obstransformer/",
+      "citation": "https://doi.org/10.1093/gji/ggae049"
+    }
+  ],
+  "files": {
+    "models/v3/phasenet/stead.pt.v2": "761c46496139e9917a7480ff56f660914124c806511ea794f0005518358b09ec",
+    "models/v3/phasenet/stead.json.v2": "a500dd76b8507a96da36e8cbf6b1051f29fd71fd5d5fc1be450ac9020634e00c",
+    "models/v3/obstransformer/obst2024.pt.v1": "46f0c424a0747f2f85df254f8cc7764b076290f627624ddb6bb28d4e7cadeaf0",
+    "models/v3/obstransformer/obst2024.json.v1": "faa46b6a6071466648087ad11e79171080bbc1a827e83198bab849837faec85a"
+  }
+}

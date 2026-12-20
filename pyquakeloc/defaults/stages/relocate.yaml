@@ -1,0 +1,86 @@
+relocate:
+  enabled: true
+  method: hypodd
+  recover_origin_times: false
+  maximum_pairing_allocation_gb: 8.0
+  cross_correlation:
+    enabled: true
+    p_channels:
+    - HHZ
+    - EHZ
+    s_channels:
+    - HHN
+    - HHE
+    - EHN
+    - EHE
+    do_filter: true
+    bandpass:
+    - 1.0
+    - 10.0
+    - 4
+    - true
+    do_resample: true
+    resample_fs: 100.0
+    corr_method: sliding_window
+    use_gpu: false
+    gpu_device: 0
+    gpu_batch: 4096
+    io_batch: 4000
+    day_cache_mb: 512
+    p_window_s:
+      pre: 0.1
+      post: 0.6
+      search: 0.3
+    s_window_s:
+      pre: 0.2
+      post: 1.0
+      search: 0.4
+    threshold: 0.75
+    snr_enabled: true
+    snr_threshold: 3.0
+    snr_noise_window_s:
+    - -1.5
+    - -0.5
+    snr_signal_window_s:
+      P:
+      - 0.0
+      - 0.6
+      S:
+      - 0.0
+      - 1.0
+    p_threshold: null
+    s_threshold: null
+    max_correction_s:
+      p: 0.3
+      s: 0.4
+    peak_edge_margin_s: 0.05
+    peak_exclusion_s: 0.12
+    minimum_peak_margin: 0.05
+    minimum_observations_per_pair: 4
+    minimum_stations_per_pair: 3
+    minimum_p_observations_per_pair: 0
+    minimum_s_observations_per_pair: 0
+    maximum_pair_lag_mad_s: 0.15
+    magnitude_file: null
+    maximum_magnitude_difference: 1.5
+    require_pair_magnitudes: false
+  hypodd:
+    ph2dt: |
+      * MINWGHT MAXDIST MAXSEP MAXNGH MINLNK MINOBS MAXOBS
+      0 200 10 30 8 8 50
+    control: |
+      * IDAT IPHA DIST
+      3 3 200
+      * OBSCC OBSCT
+      4 0
+      * ISTART ISOLV NSET
+      2 1 5
+      * NITER WTCCP WTCCS WRCC WDCC WTCTP WTCTS WRCT WDCT DAMP
+      4 0.01 0.01 -9 -9 1 0.5 6 20 100
+      4 0.15 0.05 0.8 10 1 0.5 3 15 100
+      4 0.25 0.1 0.5 8 1 0.4 2 12 90
+      4 0.35 0.15 0.3 6 0.9 0.3 1 10 90
+      4 0.35 0.15 0.15 5 0.8 0.3 0.5 8 80
+      * CID
+      0
+      * ID

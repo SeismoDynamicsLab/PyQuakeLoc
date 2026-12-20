@@ -1,0 +1,47 @@
+name: Native macOS compatibility
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-mac:
+    name: macOS ${{ matrix.arch }} / Python 3.12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      QT_QPA_PLATFORM: offscreen
+      MPLBACKEND: Agg
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      XDG_CONFIG_HOME: ${{ runner.temp }}/pyquakeloc-config
+      XDG_CACHE_HOME: ${{ runner.temp }}/pyquakeloc-cache
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check runner architecture
+        run: |
+          uname -a
+          sw_vers
+          test "$(uname -m)" = '${{ matrix.arch }}'
+      - name: Install native Python and all dependencies online
+        run: bash setup_online.sh --env "$RUNNER_TEMP/PyQuakeLoc environment" --report "$GITHUB_WORKSPACE/test-results/online-install"
+      - name: Test actual macOS Python, CLI, model and interfaces
+        if: always()
+        run: '"$RUNNER_TEMP/PyQuakeLoc environment/bin/python" ci/probe.py --output test-results/native'
+      - name: Upload reports, dependency versions and interface screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: macOS-${{ matrix.arch }}-report
+          path: |
+            test-results/
+            ${{ runner.temp }}/pyquakeloc-config/pyquakeloc/verification/
+          if-no-files-found: warn

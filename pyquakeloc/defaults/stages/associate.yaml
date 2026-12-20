@@ -1,0 +1,95 @@
+associate:
+  enabled: true
+  engine: pyocto
+  station_source: sac
+  station_file: null
+  station_json_dir: null
+  station_bands:
+  - HH
+  station_delays_file: null
+  deduplicate_physical_station_picks: true
+  duplicate_pick_tolerance_s: 0.3
+  pyocto:
+    model_type: 1d_fmm
+    depth_range_km:
+    - 0.0
+    - 30.0
+    minimum_picks: 6
+    minimum_p_picks: 3
+    minimum_s_picks: 2
+    minimum_stations: 4
+    minimum_p_and_s_stations: 0
+    association_cutoff_distance_km: 100.0
+    location_cutoff_distance_km: 100.0
+    time_before_s: 60.0
+    time_slicing_s: 300.0
+    minimum_pick_score: 0.5
+    travel_time_tolerance_s: 1.0
+    pick_match_tolerance_s: 1.0
+    minimum_node_size_km: 5.0
+    minimum_location_node_size_km: 0.8
+    location_split_depth: 12
+    location_split_return: 8
+    refinement_iterations: 8
+    minimum_interevent_time_s: 3.0
+    maximum_pick_overlap: 4
+    threads: 8
+    edt_pick_std_s: 0.8
+    minimum_pick_fraction: 0.15
+    receiver_elevation:
+      surface_vp_km_s: null
+      surface_vs_km_s: null
+  gamma:
+    method: BGMM
+    depth_range_km:
+    - 0.0
+    - 30.0
+    minimum_picks: 6
+    minimum_p_picks: 3
+    minimum_s_picks: 2
+    minimum_stations: 4
+    minimum_pick_score: 0.5
+    velocity_model: homogeneous
+    vp_km_s: 6.0
+    vs_km_s: 3.5
+    eikonal:
+      z_km:
+      - 0
+      - 5
+      - 10
+      - 20
+      - 30
+      p_km_s:
+      - 5.5
+      - 5.8
+      - 6.1
+      - 6.5
+      - 7.0
+      s_km_s:
+      - 3.2
+      - 3.4
+      - 3.55
+      - 3.75
+      - 4.05
+      grid_spacing_km: 0.5
+    use_dbscan: true
+    dbscan_eps_s: 6.0
+    dbscan_min_samples: 3
+    oversample_factor: 8
+    initial_points:
+    - 1
+    - 1
+    - 1
+    use_amplitude: false
+    max_sigma_time_s: 1.0
+    max_sigma_amplitude: 1.0
+    covariance_prior:
+    - 5.0
+    - 2.0
+    ncpu: 8
+    output_deduplication:
+      enabled: true
+      tolerance_s: 0.3
+      conflict_policy: best_residual
+      refit: true
+    min_station_support: 0.3

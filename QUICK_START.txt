@@ -1,0 +1,25 @@
+PyQuakeLoc v1.0.0
+
+1. Open a terminal in the extracted package folder.
+2. Reuse an existing Python 3.12 environment:
+   bash setup_online.sh --python "/path/to/environment/bin/python"
+   Or create one in a directory of your choice:
+   bash setup_online.sh --env "/path/to/PyQuakeLoc-env"
+3. Start the terminal interface:
+   bash start_terminal.sh
+   Or start the graphical launcher:
+   bash start_launcher.sh
+   On macOS, you can also open PyQuakeLoc.app.
+   To start either interface from another folder, first run
+   bash register_launcher.sh and follow the PATH instructions it prints.
+4. In Basic settings choose local waveforms, FDSN download, or existing picks.
+   Check the UTC dates, study region, and velocity model. Select Check and continue.
+   In Run and logs review the first and last stages. Set the last stage to Bootstrap if needed.
+   Confirm the results folder and version, then select Check and run.
+   Use Rerun hypoDD only or Run Bootstrap to reuse completed inputs later.
+5. For conventional command-line execution in the chosen environment:
+   python -m pyquakeloc run --config config/basic.yaml
+
+The terminal interface and conventional command line can each run the complete workflow.
+See README.md, docs/installation.md, docs/user_guide.md, and docs/terminal_guide.md.
+Code credits and citations are in NOTICE.md and docs/code_sources.md.

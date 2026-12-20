@@ -1,0 +1,75 @@
+config_version: 1
+project:
+  name: pyquakeloc
+  root: ..
+  data_dir: ../data
+  output_dir: ../results
+  timezone: UTC
+  cache_dir: ../results/.cache
+  run_id: null
+runtime:
+  python: python3
+  phasenet_environment: phasenet
+  phasenet_dir: external/PhaseNet
+  seisbench_environment: ''
+pipeline:
+  stages:
+  - download
+  - pick
+  - associate
+  - absolute
+  - magnitude
+  - absolute_uncertainty
+  - relocate
+  - bootstrap
+  stop_on_error: true
+  save_resolved_config: true
+region:
+  name: null
+  center:
+    latitude: null
+    longitude: null
+  search_radius_km: null
+  start_time: null
+  end_time: null
+velocity_model:
+  manifest_file: null
+  travel_time_file: null
+  source_profile_file: null
+  surface_vp_km_s: null
+  surface_vs_km_s: null
+  vp_vs_ratio: null
+  allow_stage_overrides: false
+  station_delays_file: null
+  station_delay_version: none
+
+# Stage version selection. auto = current chain, then latest complete input.
+versions:
+  enabled: true
+  inputs:
+    download: v1
+    pick: v1
+    associate: v1
+    absolute: v1
+    magnitude: v1
+    absolute_uncertainty: v1
+    relocate: v1
+    bootstrap: v1
+  outputs:
+    download: v1
+    pick: v1
+    associate: v1
+    absolute: v1
+    magnitude: v1
+    absolute_uncertainty: v1
+    relocate: v1
+    bootstrap: v1
+  notes:
+    download: ''
+    pick: ''
+    associate: ''
+    absolute: ''
+    magnitude: ''
+    absolute_uncertainty: ''
+    relocate: ''
+    bootstrap: ''

@@ -1,0 +1,143 @@
+{
+  "source": "https://pypi.org/project/hypodd/0.2.1/",
+  "maintainer": "Weiqiang Zhu (PyPI: zhuwq0)",
+  "version": "0.2.1",
+  "artifact": "hypodd-0.2.1.whl",
+  "artifact_sha256": "deded118f184e465f1013e34aef23e539c7183ccaa8144efd92956b403710a45",
+  "verified_on": "2026-12-08",
+  "verification": "The recorded upstream hashes identify the saved wheel. Files with local_sha256 contain PyQuakeLoc fixes.",
+  "license_metadata": "Not specified in wheel METADATA; no license inferred.",
+  "runtime_adaptations": [
+    "pyquakeloc/hypodd_compat.py"
+  ],
+  "files": [
+    {
+      "upstream_path": "hypodd/__init__.py",
+      "local_path": "pyquakeloc/engines/5_relocate/hypoDD/__init__.py",
+      "sha256": "d93395eadf76449c4dddbd5548cbdfc13f7ad96a802adb0fcddc57ed851927eb"
+    },
+    {
+      "upstream_path": "hypodd/config.py",
+      "local_path": "pyquakeloc/engines/5_relocate/hypoDD/config.py",
+      "sha256": "aa60eac53e3a114db5bc18ec4a397b06d38ddab103ce11b64ba9aa524b89e7c8"
+    },
+    {
+      "upstream_path": "hypodd/hypoDD.py",
+      "local_path": "pyquakeloc/engines/5_relocate/hypoDD/hypoDD.py",
+      "sha256": "d3a2dab9d2fae367e12751a6078fb8c8c2490fe8152fedf6b245b0e2dbafc72d",
+      "local_sha256": "9588020adcdc9bec3cd253908d463a43c0b17fa8c19d168223038d2808e64773"
+    },
+    {
+      "upstream_path": "hypodd/core/__init__.py",
+      "local_path": "pyquakeloc/engines/5_relocate/hypoDD/core/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "upstream_path": "hypodd/core/cluster.py",
+      "local_path": "pyquakeloc/engines/5_relocate/hypoDD/core/cluster.py",
+      "sha256": "1ec1d7dfa1af48b4e5f726f01e6c2ad4041d6e294ae0d47a94af60c99cabac18"
+    },
+    {
+      "upstream_path": "hypodd/core/datatypes.py",
+      "local_path": "pyquakeloc/engines/5_relocate/hypoDD/core/datatypes.py",
+      "sha256": "6a999aa4a7b6bcf1275849fad7775ab26745142f1a6e8ef8dd2ecedc3bcb06c6"
+    },
+    {
+      "upstream_path": "hypodd/core/dtres.py",
+      "local_path": "pyquakeloc/engines/5_relocate/hypoDD/core/dtres.py",
+      "sha256": "4d9db7d31519f802aeea6677ffed66d323197b349d4b3ae1090f1df2e22ef11a"
+    },
+    {
+      "upstream_path": "hypodd/core/partials.py",
+      "local_path": "pyquakeloc/engines/5_relocate/hypoDD/core/partials.py",
+      "sha256": "3f7ece24bd06e5c1219cea53030ad3fcabe58ccf8ab722362e40a89ff4100ff7"
+    },
+    {
+      "upstream_path": "hypodd/core/skip.py",
+      "local_path": "pyquakeloc/engines/5_relocate/hypoDD/core/skip.py",
+      "sha256": "ad79dd1dbbb4ce4f210abcf662e663f9c18e1318dbd1ff37f7d01f08e74bd45b",
+      "local_sha256": "fb78c19b4ae1d5c2c346c98290817e9d6af29625253d6c9fabd2ded34d3e0377"
+    },
+    {
+      "upstream_path": "hypodd/core/weighting.py",
+      "local_path": "pyquakeloc/engines/5_relocate/hypoDD/core/weighting.py",
+      "sha256": "aef592679278aa37ce61b5df552797cb5b8fd691d4d5cec53cbd452b6ce873e8"
+    },
+    {
+      "upstream_path": "hypodd/geodesy/__init__.py",
+      "local_path": "pyquakeloc/engines/5_relocate/hypoDD/geodesy/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "upstream_path": "hypodd/geodesy/coordinates.py",
+      "local_path": "pyquakeloc/engines/5_relocate/hypoDD/geodesy/coordinates.py",
+      "sha256": "cc549ded42b365be66fe02c607302fcce61f9ba7d5f1105e7fbf52e8cbb4b2e7"
+    },
+    {
+      "upstream_path": "hypodd/geodesy/delaz_vec.py",
+      "local_path": "pyquakeloc/engines/5_relocate/hypoDD/geodesy/delaz_vec.py",
+      "sha256": "e7925a47027483eca36b9bd12caee7a10aad3f9eea9da51fdb45747a2cd0eb18"
+    },
+    {
+      "upstream_path": "hypodd/io/__init__.py",
+      "local_path": "pyquakeloc/engines/5_relocate/hypoDD/io/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "upstream_path": "hypodd/io/readers.py",
+      "local_path": "pyquakeloc/engines/5_relocate/hypoDD/io/readers.py",
+      "sha256": "94763d9014a1b63a3b2aa34606a10caf1997b6cd7e349e9470abace2a46b0e30"
+    },
+    {
+      "upstream_path": "hypodd/io/writers.py",
+      "local_path": "pyquakeloc/engines/5_relocate/hypoDD/io/writers.py",
+      "sha256": "31ec30a06792f1727cc2337e5acfe40a5d0ddec78acb558a4d39d725a840dcde"
+    },
+    {
+      "upstream_path": "hypodd/models/__init__.py",
+      "local_path": "pyquakeloc/engines/5_relocate/hypoDD/models/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "upstream_path": "hypodd/models/velocity.py",
+      "local_path": "pyquakeloc/engines/5_relocate/hypoDD/models/velocity.py",
+      "sha256": "09b7ebbd5a9dabe91a5e1c304367dd2e8f1d32bc657d4a6e684d25a00c02643e"
+    },
+    {
+      "upstream_path": "hypodd/models/velocity_numba.py",
+      "local_path": "pyquakeloc/engines/5_relocate/hypoDD/models/velocity_numba.py",
+      "sha256": "8ca1b15fb2ee2842821a9f7600d3ce2060903285f96924ca593d395e9c509078"
+    },
+    {
+      "upstream_path": "hypodd/models/velocity_sr.py",
+      "local_path": "pyquakeloc/engines/5_relocate/hypoDD/models/velocity_sr.py",
+      "sha256": "32e4402ef3457d40dc06967c3f12725c1488ffb637273cb40a4426d466fb988f"
+    },
+    {
+      "upstream_path": "hypodd/solvers/__init__.py",
+      "local_path": "pyquakeloc/engines/5_relocate/hypoDD/solvers/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "upstream_path": "hypodd/solvers/lsqr.py",
+      "local_path": "pyquakeloc/engines/5_relocate/hypoDD/solvers/lsqr.py",
+      "sha256": "08db6d80162e517ae890a8dab2297cb37a19049f91b6fefa1afa54cff10ee1cb",
+      "local_sha256": "e2cca1eac0be063c87d0bd2c9c3e3cc634da30afb45295d9d541ffb8f874d539"
+    },
+    {
+      "upstream_path": "hypodd/solvers/stats.py",
+      "local_path": "pyquakeloc/engines/5_relocate/hypoDD/solvers/stats.py",
+      "sha256": "92b2d067f28ec01a6cc619f0d5b67c0cb1ee1988072a922e8566f50a3cc8c419"
+    },
+    {
+      "upstream_path": "hypodd/solvers/svd.py",
+      "local_path": "pyquakeloc/engines/5_relocate/hypoDD/solvers/svd.py",
+      "sha256": "411d077194002c0d29527e671e2197c753e0d309adadb1044ccfeaa957e8ebb8"
+    }
+  ],
+  "local_solver_changes": {
+    "event_metadata": "Compact origin date/time, magnitude, fixed flags, and source baselines with event IDs.",
+    "residual_file": "Keep residual rows for all clusters and resolve station names from compacted indices.",
+    "lsqr": "Retain damping for nearly unobservable depths and limit unusually large per-iteration depth steps together with the other source adjustments."
+  }
+}

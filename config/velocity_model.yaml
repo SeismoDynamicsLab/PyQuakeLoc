@@ -1,0 +1,73 @@
+# PYQUAKELOC 1.0 - SHARED 1-D VELOCITY MODEL
+# ============================================================================
+# This file is the physical-model definition selected by basic.yaml:
+#     velocity_model.file: velocity_model.yaml
+# The active values below are a FORMAT TEMPLATE, not a regional calibration.
+# Replace the nodes and model ID with a documented model for your study region.
+# Full explanation and supported alternatives: docs/velocity_model.md.
+
+# --- [V1] FILE FORMAT AND MODEL IDENTITY ---
+format: pyquakeloc.velocity_model
+version: 1
+model:
+  type: 1d  # 1d: depth nodes; 0d: fixed Vp and Vs below
+  id: replace_me_1d  # descriptive label; not a model selector or built-in lookup
+
+# --- [V2] DEPTH DATUM AND UNITS - REQUIRED CONVENTION ---
+# All node depths use mean sea level, positive downward. These are not depths
+# below each station or local ground surface. Convert external model depths
+# before entering them; the following four values describe the supported format.
+coordinates:
+  depth_reference: mean_sea_level
+  positive_direction: down
+  depth_unit: km
+  velocity_unit: km/s
+
+# --- [V0] UNIFORM MEDIUM - ACTIVE ONLY WHEN model.type: 0d ---
+homogeneous:
+  vp_km_s: 6.0
+  vs_km_s: 3.5
+
+# --- [V3] VELOCITY NODES - ONE ROW PER DEPTH ---
+# Columns: depth_km = node depth, vp_km_s = P velocity, vs_km_s = S velocity.
+# First depth must be 0; subsequent depths must strictly increase.
+# Active S mode is velocity_nodes, so every row needs 0 < Vs < Vp.
+# The zero-depth Vp/Vs also supplies the inherited receiver-correction velocities.
+p_velocity_nodes:
+  - {depth_km:  0.0, vp_km_s: 5.0, vs_km_s: 2.89}
+  - {depth_km:  5.0, vp_km_s: 5.8, vs_km_s: 3.35}
+  - {depth_km: 10.0, vp_km_s: 6.1, vs_km_s: 3.53}
+  - {depth_km: 20.0, vp_km_s: 6.5, vs_km_s: 3.76}
+  - {depth_km: 35.0, vp_km_s: 7.0, vs_km_s: 4.05}
+
+# --- [V4] S-WAVE REPRESENTATION - CHOOSE ONE ACTIVE MODE ---
+# Mode A (ACTIVE): use the Vs values in the table above.
+s_wave:
+  representation: velocity_nodes
+
+# Mode B (COMMENTED EXAMPLE ONLY): replace the active s_wave block if your
+# documented model defines S travel time from P travel time:
+#   T_S = scale * T_P + offset_s
+# s_wave:
+#   representation: affine_p_travel_time
+#   scale: 1.716
+#   offset_s: 0.557
+# scale is dimensionless; offset_s is seconds, NOT velocity or depth.
+# Those example numbers are not active or recommended for another region.
+# Do not activate both blocks or introduce a second s_wave key.
+
+# --- [V5] TRAVEL-TIME TABLE GRID - NOT THE ASSOCIATION SEARCH CELLS ---
+# spacing_km: travel-time grid spacing; smaller spacing uses more resources.
+# maximum_horizontal_distance_km: modeled source-to-station horizontal distance.
+# maximum_depth_km: table depth extent; cover all nodes and requested solve depths.
+# Event search bounds are in basic.yaml. PyOcto search-cell sizes are under
+# associate.pyocto in advanced.yaml. Changing one does not set the others.
+grid:
+  spacing_km: 0.5
+  maximum_horizontal_distance_km: 150.0
+  maximum_depth_km: 40.0
+
+# --- [V6] OPTIONAL MODEL-SOURCE RECORDS ---
+# Empty list: no external source files are registered. If used, sources[].path
+# is relative to THIS model file; sources[].sha256 can verify the source bytes.
+sources: []

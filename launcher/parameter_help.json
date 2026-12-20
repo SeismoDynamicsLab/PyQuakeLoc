@@ -1,0 +1,1851 @@
+{
+  "project.name": {
+    "meaning": "Project label used in output metadata; use letters, digits, dots, underscores and hyphens.",
+    "example": "my_project",
+    "format": "Text string."
+  },
+  "project.run_id": {
+    "meaning": "Optional run subfolder under the output root; null uses the configured output root directly.",
+    "example": "test_run_01",
+    "format": "Text label using letters, digits, dots, underscores and hyphens (up to 96 characters), or null. null is entered as :null in a plain terminal input, or as null in the graphical field (an empty browsable path also clears that optional path)."
+  },
+  "project.output_dir": {
+    "meaning": "Root folder for stage results and their versions. Relative paths are based on basic.yaml.",
+    "example": "../results",
+    "format": "Text string. Enter an absolute path or a path relative to the YAML containing this setting; do not add shell quotes in path widgets."
+  },
+  "inputs.mode": {
+    "meaning": "local reads existing waveforms; fdsn enables downloading before later stages.",
+    "example": "local",
+    "format": "Text choice: local, fdsn."
+  },
+  "inputs.waveform_dir": {
+    "meaning": "Waveform root containing daily YYYYMMDD folders. Relative paths are based on basic.yaml.",
+    "example": "../data/waveforms",
+    "format": "Text string. Enter an absolute path or a path relative to the YAML containing this setting; do not add shell quotes in path widgets."
+  },
+  "inputs.station_file": {
+    "meaning": "Optional station.dat metadata file. null derives station coordinates from SAC headers.",
+    "example": "../data/station.dat",
+    "format": "Optional value: use null for the documented default/inheritance behavior. Enter an absolute path or a path relative to the YAML containing this setting; do not add shell quotes in path widgets. null is entered as :null in a plain terminal input, or as null in the graphical field (an empty browsable path also clears that optional path)."
+  },
+  "inputs.response_file": {
+    "meaning": "Use a local StationXML file that covers the waveform channels and recording times. Leave the path empty for automatic downloads during magnitude estimation.",
+    "example": "../data/stations.xml",
+    "format": "Path to an existing StationXML file, or null. Enter an absolute or YAML-relative path. In the terminal, enter :null to clear a value."
+  },
+  "inputs.response_provider": {
+    "meaning": "FDSN service name or base URL for automatic response downloads. auto inherits the waveform FDSN service.",
+    "example": "auto",
+    "format": "FDSN service name, base URL, or auto."
+  },
+  "inputs.picks_dir": {
+    "meaning": "Reuse daily YYYYMMDD/picks.csv files from this folder; null runs picking instead.",
+    "example": "../results/01_pick/v01",
+    "format": "Optional value: use null for the documented default/inheritance behavior. Enter an absolute path or a path relative to the YAML containing this setting; do not add shell quotes in path widgets. null is entered as :null in a plain terminal input, or as null in the graphical field (an empty browsable path also clears that optional path)."
+  },
+  "inputs.model_cache_dir": {
+    "meaning": "Optional local SeisBench model-weight cache; null uses the normal cache and downloaded default weights.",
+    "example": "../data/model_weights",
+    "format": "Optional value: use null for the documented default/inheritance behavior. Enter an absolute path or a path relative to the YAML containing this setting; do not add shell quotes in path widgets. null is entered as :null in a plain terminal input, or as null in the graphical field (an empty browsable path also clears that optional path)."
+  },
+  "region.start_time": {
+    "meaning": "Inclusive start of the requested daily processing interval, in UTC.",
+    "example": "2026-01-01T00:00:00Z",
+    "format": "UTC ISO 8601 text, e.g. 2026-01-01T00:00:00Z. The daily workflow requires midnight boundaries."
+  },
+  "region.end_time": {
+    "meaning": "Exclusive end of the requested daily processing interval, in UTC.",
+    "example": "2026-01-02T00:00:00Z",
+    "format": "UTC ISO 8601 text, e.g. 2026-01-01T00:00:00Z. The daily workflow requires midnight boundaries."
+  },
+  "region.center.latitude": {
+    "meaning": "Latitude of the search-area center in decimal degrees, from -90 to 90.",
+    "example": 0.0,
+    "format": "Number (integer or decimal).",
+    "constraints": "minimum: -90; maximum: 90."
+  },
+  "region.center.longitude": {
+    "meaning": "Longitude of the search-area center in decimal degrees, from -180 to 180.",
+    "example": 0.0,
+    "format": "Number (integer or decimal).",
+    "constraints": "minimum: -180; maximum: 180."
+  },
+  "region.search_radius_km": {
+    "meaning": "Horizontal event search radius around the region center; not the station-selection radius.",
+    "example": 50.0,
+    "format": "Number (integer or decimal).",
+    "constraints": "greater than: 0.",
+    "unit": "km"
+  },
+  "region.station_radius_km": {
+    "meaning": "Radius used to select/download stations around the region center.",
+    "example": 150.0,
+    "format": "Number (integer or decimal).",
+    "unit": "km"
+  },
+  "region.depth_range_km": {
+    "meaning": "Allowed event depths [minimum, maximum] in km below mean sea level, positive downward. Must fit within the travel-time table.",
+    "example": [
+      0.0,
+      30.0
+    ],
+    "format": "YAML list in square brackets; preserve the item order and element types.",
+    "constraints": "minimum list length: 2; maximum list length: 2.",
+    "unit": "km"
+  },
+  "velocity_model.file": {
+    "meaning": "Shared physical-model YAML file; relative to basic.yaml. Edit physical velocities in this file.",
+    "example": "velocity_model.yaml",
+    "format": "Text string. Enter an absolute path or a path relative to the YAML containing this setting; do not add shell quotes in path widgets."
+  },
+  "velocity_model.station_delays_file": {
+    "meaning": "Optional station travel-time correction CSV; null applies no external station corrections. This is separate from velocity nodes. CSV columns: station,phase,delay_s with optional n_events,mad_s; phase is P or S, and station identifies the physical network.station.",
+    "example": "../data/station_delays.csv",
+    "format": "Optional value: use null for the documented default/inheritance behavior. Enter an absolute path or a path relative to the YAML containing this setting; do not add shell quotes in path widgets. null is entered as :null in a plain terminal input, or as null in the graphical field (an empty browsable path also clears that optional path)."
+  },
+  "velocity_model.station_delay_version": {
+    "meaning": "Provenance label for the station corrections; does not download or select a built-in correction set.",
+    "example": "none",
+    "format": "Text string."
+  },
+  "methods.picker": {
+    "meaning": "SeisBench picking architecture. OBSTransformer is an EQTransformer-based picker trained for ocean-bottom seismometer (OBS) data. Use methods.pretrained=auto to choose the matching default weights.",
+    "example": "PhaseNet",
+    "format": "Text choice: PhaseNet, EQTransformer, OBSTransformer.",
+    "source": "https://seisbench.readthedocs.io/en/stable/pages/documentation/models/waveform_models.html#obstransformer"
+  },
+  "methods.pretrained": {
+    "meaning": "Choose or type a weight name for the selected picker. Refresh list queries SeisBench for available weights and descriptions. Auto uses stead for PhaseNet/EQTransformer or obst2024 for OBSTransformer. SeisBench downloads missing weights on first use and caches them locally.",
+    "example": "auto",
+    "format": "Text string: auto or a SeisBench weight name supported by the selected architecture.",
+    "source": "https://seisbench.readthedocs.io/en/stable/pages/models/pretrained_models.html"
+  },
+  "methods.association": {
+    "meaning": "Choose the association engine. Only its corresponding advanced parameter group is used.",
+    "example": "pyocto",
+    "format": "Text choice: pyocto, gamma."
+  },
+  "methods.relative_solver": {
+    "meaning": "Relative solver: lsqr maps to hypoDD ISOLV=2; svd maps to ISOLV=1.",
+    "example": "lsqr",
+    "format": "Text choice: lsqr, svd."
+  },
+  "methods.magnitude": {
+    "meaning": "Choose Wood-Anderson amplitude-based local magnitude or calibrated coda-duration magnitude.",
+    "example": "local_magnitude",
+    "format": "Text choice: local_magnitude, duration_magnitude."
+  },
+  "stages.magnitude": {
+    "meaning": "Enable magnitude estimation in the workflow.",
+    "example": true,
+    "format": "Boolean: true or false."
+  },
+  "stages.quality": {
+    "meaning": "Enable absolute-location uncertainty and quality reporting.",
+    "example": true,
+    "format": "Boolean: true or false."
+  },
+  "stages.relative": {
+    "meaning": "Enable differential-time preparation and relative relocation.",
+    "example": true,
+    "format": "Boolean: true or false."
+  },
+  "stages.cross_correlation": {
+    "meaning": "Generate/use waveform cross-correlation differential times. Relative relocation must also be enabled; CT is prepared separately.",
+    "example": true,
+    "format": "Boolean: true or false."
+  },
+  "stages.bootstrap": {
+    "meaning": "Enable observation-resampling uncertainty analysis after relative relocation.",
+    "example": true,
+    "format": "Boolean: true or false."
+  },
+  "advanced": {
+    "meaning": "Advanced-stage YAML path relative to basic.yaml; null uses internal defaults.",
+    "example": "advanced.yaml",
+    "format": "Text string. Enter an absolute path or a path relative to the YAML containing this setting; do not add shell quotes in path widgets. null is entered as :null in a plain terminal input, or as null in the graphical field (an empty browsable path also clears that optional path)."
+  },
+  "versions.enabled": {
+    "meaning": "Keep separate parameter-test versions for individual stages and select upstream versions independently.",
+    "example": true,
+    "format": "Boolean: true or false."
+  },
+  "download.provider": {
+    "meaning": "FDSN service name or base URL used for waveform and station requests.",
+    "example": "NCEDC",
+    "format": "Text string."
+  },
+  "download.networks": {
+    "meaning": "Network codes to request; use a list of SEED network patterns.",
+    "example": [
+      "NC"
+    ],
+    "format": "YAML list in square brackets; preserve the item order and element types."
+  },
+  "download.channels": {
+    "meaning": "Channel patterns to request; use a list such as [HH?, EH?].",
+    "example": [
+      "HH?",
+      "EH?"
+    ],
+    "format": "YAML list in square brackets; preserve the item order and element types."
+  },
+  "download.waveform_format": {
+    "meaning": "Waveform output format; this workflow currently writes SAC.",
+    "example": "SAC",
+    "format": "Text string."
+  },
+  "download.location_codes": {
+    "meaning": "SEED location-code patterns; '*' includes all codes and '' matches an empty code.",
+    "example": [
+      "*",
+      ""
+    ],
+    "format": "YAML list in square brackets; preserve the item order and element types."
+  },
+  "download.chunk_days": {
+    "meaning": "Length of a daily download chunk. The current daily workflow requires 1.",
+    "example": 1,
+    "format": "Integer (no decimal point)."
+  },
+  "download.restrictions.minimum_length": {
+    "meaning": "Minimum usable duration divided by the requested duration for a downloaded channel, between 0 and 1.",
+    "example": 0.9,
+    "format": "Number (integer or decimal).",
+    "source": "https://docs.obspy.org/packages/autogen/obspy.clients.fdsn.mass_downloader.restrictions.Restrictions.html"
+  },
+  "download.restrictions.reject_channels_with_gaps": {
+    "meaning": "Reject channels containing data gaps when true; false allows gaps to be recorded and handled later.",
+    "example": false,
+    "format": "Boolean: true or false.",
+    "source": "https://docs.obspy.org/packages/autogen/obspy.clients.fdsn.mass_downloader.restrictions.Restrictions.html"
+  },
+  "download.reuse_existing": {
+    "meaning": "Reuse daily files only after checking the download manifest instead of downloading them again.",
+    "example": true,
+    "format": "Boolean: true or false."
+  },
+  "download.workers": {
+    "meaning": "Number of concurrent station-download workers; more workers increase network and server load.",
+    "example": 8,
+    "format": "Integer (no decimal point)."
+  },
+  "download.retries": {
+    "meaning": "Number of retries for a failed station download, excluding the initial attempt.",
+    "example": 2,
+    "format": "Integer (no decimal point)."
+  },
+  "download.minimum_station_success_fraction": {
+    "meaning": "Minimum fraction of requested stations that must download successfully for the stage to pass.",
+    "example": 0.8,
+    "format": "Number (integer or decimal)."
+  },
+  "pick.format": {
+    "meaning": "Waveform input format for the daily picking adapter; currently sac.",
+    "example": "sac",
+    "format": "Text string."
+  },
+  "pick.sac_glob": {
+    "meaning": "Filename wildcard selecting SAC traces inside each day folder; not a regular expression.",
+    "example": "*.[HE]H?.sac",
+    "format": "Text string."
+  },
+  "pick.highpass_filter_hz": {
+    "meaning": "High-pass corner frequency. SeisBench applies this extra filter only when apply_highpass_filter is enabled.",
+    "example": 1.0,
+    "format": "Number (integer or decimal).",
+    "unit": "Hz"
+  },
+  "pick.minimum_p_probability": {
+    "meaning": "Minimum model P-phase probability used to accept a P pick, from 0 to 1.",
+    "example": 0.5,
+    "format": "Number (integer or decimal).",
+    "source": "https://seisbench.readthedocs.io/en/stable/pages/documentation/models/waveform_models.html"
+  },
+  "pick.minimum_s_probability": {
+    "meaning": "Minimum model S-phase probability used to accept an S pick, from 0 to 1.",
+    "example": 0.5,
+    "format": "Number (integer or decimal).",
+    "source": "https://seisbench.readthedocs.io/en/stable/pages/documentation/models/waveform_models.html"
+  },
+  "pick.save_amplitude": {
+    "meaning": "Attach sampled waveform amplitude information to pick output when enabled.",
+    "example": true,
+    "format": "Boolean: true or false."
+  },
+  "pick.batch_size": {
+    "meaning": "Batch size for the original PhaseNet adapter; SeisBench inference uses its own batch_size setting.",
+    "example": 20,
+    "format": "Integer (no decimal point)."
+  },
+  "pick.seisbench.chunk_hours": {
+    "meaning": "Waveform duration read for each processing chunk, in hours; at most 24 for the daily workflow.",
+    "example": 6.0,
+    "format": "Number (integer or decimal).",
+    "constraints": "greater than: 0; maximum: 24.",
+    "unit": "hours"
+  },
+  "pick.seisbench.overlap_seconds": {
+    "meaning": "Overlap between adjacent application waveform chunks, in seconds; distinct from model-window overlap measured in samples.",
+    "example": 60.0,
+    "format": "Number (integer or decimal).",
+    "constraints": "minimum: 0."
+  },
+  "pick.seisbench.output_sampling_rate_hz": {
+    "meaning": "Target waveform sample rate entering the picking adapter, in samples per second.",
+    "example": 100.0,
+    "format": "Number (integer or decimal).",
+    "constraints": "greater than: 0.",
+    "unit": "Hz"
+  },
+  "pick.seisbench.strict": {
+    "meaning": "Require all expected components when true; otherwise SeisBench may fill missing components with zeros.",
+    "example": false,
+    "format": "Boolean: true or false.",
+    "source": "https://seisbench.readthedocs.io/en/stable/pages/documentation/models/waveform_models.html"
+  },
+  "pick.seisbench.flexible_horizontal_components": {
+    "meaning": "Allow compatible ZNE and Z12 horizontal-component naming when supported by the model.",
+    "example": true,
+    "format": "Boolean: true or false.",
+    "source": "https://seisbench.readthedocs.io/en/stable/pages/documentation/models/waveform_models.html"
+  },
+  "pick.seisbench.apply_highpass_filter": {
+    "meaning": "Apply an extra high-pass filter before SeisBench inference, in addition to model preprocessing.",
+    "example": false,
+    "format": "Boolean: true or false."
+  },
+  "pick.seisbench.detection_threshold": {
+    "meaning": "Optional detection-probability threshold for models with a detection output; null leaves the model default. Does not replace P/S thresholds.",
+    "example": 0.5,
+    "format": "Number between 0 and 1, or null for the documented inherited/model threshold.",
+    "source": "https://seisbench.readthedocs.io/en/stable/pages/documentation/models/waveform_models.html",
+    "constraints": "minimum: 0; maximum: 1."
+  },
+  "pick.seisbench.device": {
+    "meaning": "Inference device: auto selects an available supported device; cpu forces CPU; a device such as cuda:0 requires suitable hardware and PyTorch.",
+    "example": "auto",
+    "format": "Text string."
+  },
+  "pick.seisbench.batch_size": {
+    "meaning": "Number of waveform windows per SeisBench inference batch; reduce if memory is insufficient.",
+    "example": 64,
+    "format": "Integer (no decimal point).",
+    "source": "https://seisbench.readthedocs.io/en/stable/pages/documentation/models/waveform_models.html",
+    "constraints": "minimum: 1."
+  },
+  "pick.seisbench.event_loop_heartbeat_s": {
+    "meaning": "Wake-up interval for the asynchronous inference event loop; affects responsiveness, not pick acceptance.",
+    "example": 0.05,
+    "format": "Number (integer or decimal).",
+    "unit": "s"
+  },
+  "associate.station_bands": {
+    "meaning": "Two-character channel bands used to expand station metadata; match the station identifiers in picks.",
+    "example": [
+      "HH",
+      "EH"
+    ],
+    "format": "YAML list in square brackets; preserve the item order and element types."
+  },
+  "associate.deduplicate_physical_station_picks": {
+    "meaning": "Remove repeated same-phase picks recorded under different bands of the same physical station before association.",
+    "example": true,
+    "format": "Boolean: true or false."
+  },
+  "associate.duplicate_pick_tolerance_s": {
+    "meaning": "Time tolerance for considering same-station, same-phase arrivals duplicates before association.",
+    "example": 0.3,
+    "format": "Number (integer or decimal).",
+    "unit": "s"
+  },
+  "associate.pyocto.model_type": {
+    "meaning": "Effective PyOcto backend derived from velocity_model.stages.associate. 0d calls native VelocityModel0D; 1d_fmm calls VelocityModel1D. Select the model on the association page, and edit physical values only in the model editor.",
+    "example": "1d_fmm",
+    "format": "Generated value: 0d or 1d_fmm.",
+    "applies": "Used when methods.association is pyocto."
+  },
+  "associate.pyocto.receiver_elevation.surface_vp_km_s": {
+    "meaning": "P velocity used for receiver-elevation correction; null inherits the surface P velocity of the shared model.",
+    "example": 5.0,
+    "format": "Positive number in km/s, or null to inherit the shared model.",
+    "applies": "Used when methods.association is pyocto.",
+    "unit": "km/s"
+  },
+  "associate.pyocto.receiver_elevation.surface_vs_km_s": {
+    "meaning": "S velocity used for receiver-elevation correction; null inherits the shared model.",
+    "example": 2.89,
+    "format": "Positive number in km/s, or null to inherit the shared model.",
+    "applies": "Used when methods.association is pyocto.",
+    "unit": "km/s"
+  },
+  "associate.pyocto.minimum_pick_score": {
+    "meaning": "Minimum probability of an input pick retained before PyOcto association.",
+    "example": 0.5,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.association is pyocto."
+  },
+  "associate.pyocto.minimum_picks": {
+    "meaning": "Required total P and S picks per associated event.",
+    "example": 8,
+    "format": "Integer (no decimal point).",
+    "applies": "Used when methods.association is pyocto.",
+    "source": "https://pyocto.readthedocs.io/en/latest/pages/associator.html"
+  },
+  "associate.pyocto.minimum_p_picks": {
+    "meaning": "Required P picks per associated event.",
+    "example": 3,
+    "format": "Integer (no decimal point).",
+    "applies": "Used when methods.association is pyocto.",
+    "source": "https://pyocto.readthedocs.io/en/latest/pages/associator.html"
+  },
+  "associate.pyocto.minimum_s_picks": {
+    "meaning": "Required S picks per associated event.",
+    "example": 2,
+    "format": "Integer (no decimal point).",
+    "applies": "Used when methods.association is pyocto.",
+    "source": "https://pyocto.readthedocs.io/en/latest/pages/associator.html"
+  },
+  "associate.pyocto.minimum_stations": {
+    "meaning": "Required distinct physical stations after association; multiple bands at one station count once.",
+    "example": 3,
+    "format": "Integer (no decimal point).",
+    "applies": "Used when methods.association is pyocto."
+  },
+  "associate.pyocto.minimum_p_and_s_stations": {
+    "meaning": "Required stations contributing both P and S picks.",
+    "example": 0,
+    "format": "Integer (no decimal point).",
+    "applies": "Used when methods.association is pyocto.",
+    "source": "https://pyocto.readthedocs.io/en/latest/pages/associator.html"
+  },
+  "associate.pyocto.minimum_pick_fraction": {
+    "meaning": "Distance-based station-support fraction: discard picks with too little support from stations closer to the candidate event.",
+    "example": 0.15,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.association is pyocto.",
+    "source": "https://pyocto.readthedocs.io/en/latest/pages/associator.html"
+  },
+  "associate.pyocto.association_cutoff_distance_km": {
+    "meaning": "Maximum event-station distance considered by the association travel-time model; keep within table coverage.",
+    "example": 100.0,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.association is pyocto.",
+    "unit": "km"
+  },
+  "associate.pyocto.location_cutoff_distance_km": {
+    "meaning": "Maximum event-station distance used by the location travel-time model; keep within table coverage.",
+    "example": 100.0,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.association is pyocto.",
+    "unit": "km"
+  },
+  "associate.pyocto.time_before_s": {
+    "meaning": "Overlap of adjacent time slices; cover sufficiently long source-to-station S travel times.",
+    "example": 60.0,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.association is pyocto.",
+    "source": "https://pyocto.readthedocs.io/en/latest/pages/associator.html",
+    "unit": "s"
+  },
+  "associate.pyocto.time_slicing_s": {
+    "meaning": "Duration of each association time slice; overlaps are controlled separately by time_before_s.",
+    "example": 300.0,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.association is pyocto.",
+    "source": "https://pyocto.readthedocs.io/en/latest/pages/associator.html",
+    "unit": "s"
+  },
+  "associate.pyocto.travel_time_tolerance_s": {
+    "meaning": "Time uncertainty allowed by the travel-time model while testing association nodes.",
+    "example": 1.0,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.association is pyocto.",
+    "unit": "s"
+  },
+  "associate.pyocto.pick_match_tolerance_s": {
+    "meaning": "Allowed observed-minus-predicted arrival-time difference during pick refinement.",
+    "example": 1.0,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.association is pyocto.",
+    "source": "https://pyocto.readthedocs.io/en/latest/pages/associator.html",
+    "unit": "s"
+  },
+  "associate.pyocto.minimum_interevent_time_s": {
+    "meaning": "Minimum time spacing used when separating event candidates.",
+    "example": 3.0,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.association is pyocto.",
+    "source": "https://pyocto.readthedocs.io/en/latest/pages/associator.html",
+    "unit": "s"
+  },
+  "associate.pyocto.maximum_pick_overlap": {
+    "meaning": "Maximum shared picks between two event solutions from overlapping time blocks.",
+    "example": 4,
+    "format": "Integer (no decimal point).",
+    "applies": "Used when methods.association is pyocto.",
+    "source": "https://pyocto.readthedocs.io/en/latest/pages/associator.html"
+  },
+  "associate.pyocto.edt_pick_std_s": {
+    "meaning": "Timing uncertainty scale in seconds for the exponential EDT loss enabled by this PyOcto adapter.",
+    "example": 0.8,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.association is pyocto.",
+    "source": "https://pyocto.readthedocs.io/en/latest/pages/associator.html",
+    "unit": "s"
+  },
+  "associate.pyocto.minimum_node_size_km": {
+    "meaning": "Association subdivision threshold that triggers candidate location. This is not the physical velocity-table spacing.",
+    "example": 5.0,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.association is pyocto.",
+    "source": "https://pyocto.readthedocs.io/en/latest/pages/associator.html",
+    "unit": "km"
+  },
+  "associate.pyocto.minimum_location_node_size_km": {
+    "meaning": "Location discretization size. Smaller cells cost more computation and reduce discretization, but do not guarantee accuracy.",
+    "example": 0.8,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.association is pyocto.",
+    "source": "https://pyocto.readthedocs.io/en/latest/pages/associator.html",
+    "unit": "km"
+  },
+  "associate.pyocto.location_split_depth": {
+    "meaning": "Subdivision depth used in the location search, not earthquake depth.",
+    "example": 12,
+    "format": "Integer (no decimal point).",
+    "applies": "Used when methods.association is pyocto.",
+    "source": "https://pyocto.readthedocs.io/en/latest/pages/associator.html"
+  },
+  "associate.pyocto.location_split_return": {
+    "meaning": "Number of search levels reserved for sampling; must be smaller than location_split_depth.",
+    "example": 8,
+    "format": "Integer (no decimal point).",
+    "applies": "Used when methods.association is pyocto.",
+    "source": "https://pyocto.readthedocs.io/en/latest/pages/associator.html"
+  },
+  "associate.pyocto.refinement_iterations": {
+    "meaning": "Number of alternating event-location and pick-refinement iterations.",
+    "example": 8,
+    "format": "Integer (no decimal point).",
+    "applies": "Used when methods.association is pyocto.",
+    "source": "https://pyocto.readthedocs.io/en/latest/pages/associator.html"
+  },
+  "associate.pyocto.threads": {
+    "meaning": "Number of PyOcto computation threads.",
+    "example": 8,
+    "format": "Integer (no decimal point).",
+    "applies": "Used when methods.association is pyocto.",
+    "source": "https://pyocto.readthedocs.io/en/latest/pages/associator.html"
+  },
+  "associate.gamma.method": {
+    "meaning": "Mixture-model association method: Bayesian Gaussian mixture BGMM or Gaussian mixture GMM.",
+    "example": "BGMM",
+    "format": "Text choice: BGMM, GMM.",
+    "applies": "Used when methods.association is gamma.",
+    "source": "https://ai4eps.github.io/GaMMA/"
+  },
+  "associate.gamma.vp_km_s": {
+    "meaning": "Reference P speed used with the 1D GaMMA setup. When 0D is selected, the effective P speed comes from the centralized homogeneous Vp; edit that value in the velocity-model editor.",
+    "example": 6.0,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.association is gamma.",
+    "source": "https://ai4eps.github.io/GaMMA/",
+    "unit": "km/s"
+  },
+  "associate.gamma.vs_km_s": {
+    "meaning": "Reference S speed used with the 1D GaMMA setup. When 0D is selected, the effective S speed comes from the centralized homogeneous Vs.",
+    "example": 3.5,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.association is gamma.",
+    "source": "https://ai4eps.github.io/GaMMA/",
+    "unit": "km/s"
+  },
+  "associate.gamma.use_amplitude": {
+    "meaning": "Include pick amplitudes in association; requires meaningful and consistently calibrated amplitude inputs.",
+    "example": false,
+    "format": "Boolean: true or false.",
+    "applies": "Used when methods.association is gamma.",
+    "source": "https://ai4eps.github.io/GaMMA/"
+  },
+  "associate.gamma.minimum_pick_score": {
+    "meaning": "Minimum input pick probability retained before GaMMA association.",
+    "example": 0.5,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.association is gamma."
+  },
+  "associate.gamma.minimum_picks": {
+    "meaning": "Minimum total accepted picks per event.",
+    "example": 6,
+    "format": "Integer (no decimal point).",
+    "applies": "Used when methods.association is gamma.",
+    "source": "https://ai4eps.github.io/GaMMA/"
+  },
+  "associate.gamma.minimum_p_picks": {
+    "meaning": "Minimum accepted P picks per event.",
+    "example": 3,
+    "format": "Integer (no decimal point).",
+    "applies": "Used when methods.association is gamma.",
+    "source": "https://ai4eps.github.io/GaMMA/"
+  },
+  "associate.gamma.minimum_s_picks": {
+    "meaning": "Minimum accepted S picks per event.",
+    "example": 2,
+    "format": "Integer (no decimal point).",
+    "applies": "Used when methods.association is gamma.",
+    "source": "https://ai4eps.github.io/GaMMA/"
+  },
+  "associate.gamma.minimum_stations": {
+    "meaning": "Minimum distinct physical stations supporting an output event.",
+    "example": 4,
+    "format": "Integer (no decimal point).",
+    "applies": "Used when methods.association is gamma."
+  },
+  "associate.gamma.min_station_support": {
+    "meaning": "Threshold on GaMMA\u2019s reliability-weighted support from nearby stations. The score compares observed with expected station support. Zero disables this check.",
+    "example": 0.3,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.association is gamma.",
+    "constraints": "minimum: 0; maximum: 1."
+  },
+  "associate.gamma.use_dbscan": {
+    "meaning": "Split picks with DBSCAN before mixture fitting to reduce problem size.",
+    "example": true,
+    "format": "Boolean: true or false.",
+    "applies": "Used when methods.association is gamma.",
+    "source": "https://ai4eps.github.io/GaMMA/"
+  },
+  "associate.gamma.dbscan_eps_s": {
+    "meaning": "DBSCAN time-neighborhood scale in seconds; too small can split sequences and too large increases fit cost.",
+    "example": 6.0,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.association is gamma.",
+    "source": "https://ai4eps.github.io/GaMMA/",
+    "unit": "s"
+  },
+  "associate.gamma.dbscan_min_samples": {
+    "meaning": "Minimum neighborhood size for a DBSCAN core sample.",
+    "example": 3,
+    "format": "Integer (no decimal point).",
+    "applies": "Used when methods.association is gamma.",
+    "source": "https://ai4eps.github.io/GaMMA/"
+  },
+  "associate.gamma.oversample_factor": {
+    "meaning": "Multiplier for the initial number of mixture components; larger values can increase fitting cost.",
+    "example": 8,
+    "format": "Integer (no decimal point).",
+    "applies": "Used when methods.association is gamma.",
+    "source": "https://ai4eps.github.io/GaMMA/"
+  },
+  "associate.gamma.initial_points": {
+    "meaning": "Legacy spatial-seeding counts [x, y, z] retained in the project configuration. The installed GaMMA 1.15 initialization no longer reads this setting; changing it does not alter that initializer.",
+    "example": [
+      1,
+      1,
+      1
+    ],
+    "format": "YAML list in square brackets; preserve the item order and element types.",
+    "applies": "Used when methods.association is gamma."
+  },
+  "associate.gamma.max_sigma_time_s": {
+    "meaning": "Maximum absolute arrival-time residual for retaining a pick after event refitting. In the installed GaMMA 1.15 adapter this maps to max_residual_time, not a covariance-matrix variance cutoff.",
+    "example": 1.0,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.association is gamma.",
+    "source": "https://ai4eps.github.io/GaMMA/",
+    "unit": "s"
+  },
+  "associate.gamma.max_sigma_amplitude": {
+    "meaning": "Maximum absolute log10-amplitude residual for retaining a pick after event refitting when amplitude is used; maps to max_residual_amplitude in GaMMA 1.15.",
+    "example": 1.0,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.association is gamma.",
+    "source": "https://ai4eps.github.io/GaMMA/"
+  },
+  "associate.gamma.covariance_prior": {
+    "meaning": "Two diagonal Wishart covariance-prior scales [time_s_squared, log10_amplitude_squared] for BGMM. With amplitude disabled only the time entry is used. These are covariance-prior values, not standard deviations.",
+    "example": [
+      5.0,
+      2.0
+    ],
+    "format": "YAML list in square brackets; preserve the item order and element types.",
+    "applies": "Used when methods.association is gamma.",
+    "source": "https://ai4eps.github.io/GaMMA/"
+  },
+  "associate.gamma.output_deduplication.enabled": {
+    "meaning": "Clean duplicate same-station, same-phase assignments within each output event.",
+    "example": true,
+    "format": "Boolean: true or false.",
+    "applies": "Used when methods.association is gamma."
+  },
+  "associate.gamma.output_deduplication.tolerance_s": {
+    "meaning": "Maximum full-group arrival-time span for grouping duplicate assignments; not a pairwise chaining tolerance.",
+    "example": 0.3,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.association is gamma.",
+    "constraints": "greater than: 0.",
+    "unit": "s"
+  },
+  "associate.gamma.output_deduplication.conflict_policy": {
+    "meaning": "best_residual retains the preferred fit; reject_group drops the conflicting duplicate group.",
+    "example": "best_residual",
+    "format": "Choice: \"best_residual\", \"reject_group\".",
+    "applies": "Used when methods.association is gamma."
+  },
+  "associate.gamma.output_deduplication.refit": {
+    "meaning": "Refit the event after duplicate assignments are removed.",
+    "example": true,
+    "format": "Boolean: true or false.",
+    "applies": "Used when methods.association is gamma."
+  },
+  "associate.gamma.ncpu": {
+    "meaning": "Number of GaMMA worker processes.",
+    "example": 8,
+    "format": "Integer (no decimal point).",
+    "applies": "Used when methods.association is gamma.",
+    "source": "https://ai4eps.github.io/GaMMA/"
+  },
+  "absolute.engine": {
+    "meaning": "Absolute-location method: PQL-AbsLoc, the Python location module in PyQuakeLoc. The existing internal identifier hypoinverse_style is retained for configuration compatibility.",
+    "example": "hypoinverse_style",
+    "format": "Displayed choice: PQL-AbsLoc. Stored YAML value: hypoinverse_style."
+  },
+  "absolute.primary_solution": {
+    "meaning": "Select the exported primary solution; joint uses the jointly fitted P/S solution.",
+    "example": "joint",
+    "format": "Choice: \"joint\", \"p_only\", \"s_downweighted\"."
+  },
+  "absolute.hypoinverse.vp_vs_ratio": {
+    "meaning": "Optional constant Vp/Vs override; null uses the shared model's S-wave representation.",
+    "example": 1.73,
+    "format": "Number greater than 1, or null to use the shared model."
+  },
+  "absolute.hypoinverse.eigenvalue_cutoff": {
+    "meaning": "Minimum retained eigenvalue scale in the hypocentral SVD update; removes poorly resolved adjustment directions.",
+    "example": 0.012,
+    "format": "Number (integer or decimal)."
+  },
+  "absolute.hypoinverse.damping": {
+    "meaning": "Damping control for hypocentral adjustments in the local PQL-AbsLoc solver.",
+    "example": 0.9,
+    "format": "Number (integer or decimal)."
+  },
+  "absolute.hypoinverse.reading_error_s": {
+    "meaning": "Assumed phase-reading error used in the solver's uncertainty estimate.",
+    "example": 0.15,
+    "format": "Number (integer or decimal).",
+    "unit": "s"
+  },
+  "absolute.hypoinverse.error_coefficient": {
+    "meaning": "Scale applied to the residual-dependent error contribution.",
+    "example": 1.0,
+    "format": "Number (integer or decimal)."
+  },
+  "absolute.hypoinverse.distance_start": {
+    "meaning": "Iteration at which distance-based observation downweighting starts.",
+    "example": 4,
+    "format": "Integer (no decimal point)."
+  },
+  "absolute.hypoinverse.distance_cutoff_km": {
+    "meaning": "Lower bound of the distance-weight scale. The actual scale is max(second-nearest contributing distance, this value); near/far factors set the taper limits.",
+    "example": 50.0,
+    "format": "Number (integer or decimal).",
+    "unit": "km"
+  },
+  "absolute.hypoinverse.distance_near_factor": {
+    "meaning": "Multiplier of the base distance scale where the distance taper starts.",
+    "example": 1.0,
+    "format": "Number (integer or decimal)."
+  },
+  "absolute.hypoinverse.distance_far_factor": {
+    "meaning": "Multiplier where the distance taper reaches zero; greater than the near factor.",
+    "example": 3.0,
+    "format": "Number (integer or decimal)."
+  },
+  "absolute.hypoinverse.residual_start": {
+    "meaning": "Iteration at which residual-based observation downweighting starts.",
+    "example": 4,
+    "format": "Integer (no decimal point)."
+  },
+  "absolute.hypoinverse.rms_floor_s": {
+    "meaning": "Lower bound of the RMS scale used to compute residual-weight cutoffs.",
+    "example": 0.16,
+    "format": "Number (integer or decimal).",
+    "unit": "s"
+  },
+  "absolute.hypoinverse.residual_near_factor": {
+    "meaning": "Multiplier of the RMS scale where residual tapering starts.",
+    "example": 1.5,
+    "format": "Number (integer or decimal)."
+  },
+  "absolute.hypoinverse.residual_far_factor": {
+    "meaning": "Multiplier where residual tapering reaches zero; greater than the near factor.",
+    "example": 3.0,
+    "format": "Number (integer or decimal)."
+  },
+  "absolute.surface_vp_km_s": {
+    "meaning": "P velocity for the receiver-elevation term; null inherits the shared surface model.",
+    "example": 5.0,
+    "format": "Positive number in km/s, or null to inherit the shared model.",
+    "unit": "km/s"
+  },
+  "absolute.surface_vs_km_s": {
+    "meaning": "S velocity for the receiver-elevation term; null inherits the shared surface model.",
+    "example": 2.89,
+    "format": "Positive number in km/s, or null to inherit the shared model.",
+    "unit": "km/s"
+  },
+  "absolute.station_delays.minimum_events": {
+    "meaning": "Minimum calibration-event count required to accept a station correction.",
+    "example": 0,
+    "format": "Integer (no decimal point)."
+  },
+  "absolute.station_delays.maximum_mad_s": {
+    "meaning": "Largest accepted correction MAD in seconds; null disables this screening cutoff.",
+    "example": 0.2,
+    "format": "Nonnegative number in seconds, or null to disable this filter.",
+    "unit": "s"
+  },
+  "absolute.sigma_p_s": {
+    "meaning": "Assumed P-pick standard deviation for observation weighting; smaller values increase relative weight.",
+    "example": 0.1,
+    "format": "Number (integer or decimal).",
+    "constraints": "greater than: 0.",
+    "unit": "s"
+  },
+  "absolute.sigma_s_s": {
+    "meaning": "Assumed S-pick standard deviation for observation weighting.",
+    "example": 0.25,
+    "format": "Number (integer or decimal).",
+    "constraints": "greater than: 0.",
+    "unit": "s"
+  },
+  "absolute.s_downweight_factor": {
+    "meaning": "Multiplier of S standard deviation for the P/S downweighted comparison solution; larger values reduce S influence there.",
+    "example": 1.5,
+    "format": "Number (integer or decimal)."
+  },
+  "absolute.trial_depths_km": {
+    "meaning": "Explicit starting depths in km; [] supplies no manual depth list. Adaptive multistart settings remain separate.",
+    "example": [],
+    "format": "YAML list in square brackets; preserve the item order and element types.",
+    "unit": "km"
+  },
+  "absolute.horizontal_offsets_km": {
+    "meaning": "Horizontal trial offsets around the initial location, in km.",
+    "example": [
+      0.0
+    ],
+    "format": "YAML list in square brackets; preserve the item order and element types.",
+    "constraints": "minimum list length: 1.",
+    "unit": "km"
+  },
+  "absolute.multistart.mode": {
+    "meaning": "Choose how additional starting locations are constructed; adaptive adds trials for flagged difficult events.",
+    "example": "adaptive",
+    "format": "Text choice: fixed or adaptive."
+  },
+  "absolute.multistart.depth_quantiles": {
+    "meaning": "Fractions of the allowed depth interval used for trial starting depths; each lies between 0 and 1.",
+    "example": [
+      0.1,
+      0.3,
+      0.5,
+      0.7,
+      0.9
+    ],
+    "format": "YAML list in square brackets; preserve the item order and element types."
+  },
+  "absolute.multistart.horizontal_d2_factors": {
+    "meaning": "Multipliers of the second-nearest-station distance for adaptive horizontal trial offsets.",
+    "example": [
+      0.15
+    ],
+    "format": "YAML list in square brackets; preserve the item order and element types."
+  },
+  "absolute.multistart.maximum_horizontal_offset_km": {
+    "meaning": "Upper limit of an adaptive horizontal trial offset.",
+    "example": 3.0,
+    "format": "Number (integer or decimal).",
+    "unit": "km"
+  },
+  "absolute.multistart.trigger_gap_deg": {
+    "meaning": "Azimuthal gap at or above which the initial solution is flagged for additional starting trials.",
+    "example": 120.0,
+    "format": "Number (integer or decimal).",
+    "unit": "degrees"
+  },
+  "absolute.multistart.trigger_condition": {
+    "meaning": "Condition-number threshold that flags a poorly resolved initial solution for additional trials.",
+    "example": 1000.0,
+    "format": "Number (integer or decimal)."
+  },
+  "absolute.multistart.trigger_shift_km": {
+    "meaning": "Location-shift threshold used to flag the initial solution for additional trials.",
+    "example": 3.0,
+    "format": "Number (integer or decimal).",
+    "unit": "km"
+  },
+  "absolute.multistart.trigger_rms_s": {
+    "meaning": "Arrival-time RMS threshold used to flag the initial solution for additional trials.",
+    "example": 0.3,
+    "format": "Number (integer or decimal).",
+    "unit": "s"
+  },
+  "absolute.max_iterations": {
+    "meaning": "Maximum location iterations per starting solution.",
+    "example": 20,
+    "format": "Integer (no decimal point)."
+  },
+  "absolute.uncertainty.station_jackknife": {
+    "meaning": "Control leave-one-station-out location tests; auto runs them according to station coverage and quality triggers.",
+    "example": "auto",
+    "format": "Text choice: off, auto or always."
+  },
+  "absolute.uncertainty.jackknife_minimum_stations": {
+    "meaning": "Minimum number of contributing stations for station-jackknife tests.",
+    "example": 8,
+    "format": "Integer (no decimal point)."
+  },
+  "absolute.uncertainty.jackknife_maximum_runs": {
+    "meaning": "Maximum leave-one-station-out location runs per event.",
+    "example": 12,
+    "format": "Integer (no decimal point)."
+  },
+  "absolute.uncertainty.velocity_scale_factors": {
+    "meaning": "Multipliers of physical velocities used for sensitivity tests; these do not overwrite the shared model.",
+    "example": [
+      0.97,
+      1.03
+    ],
+    "format": "YAML list in square brackets; preserve the item order and element types."
+  },
+  "absolute.uncertainty.velocity_trigger_horizontal_km": {
+    "meaning": "Horizontal uncertainty threshold that triggers velocity-sensitivity tests.",
+    "example": 1.0,
+    "format": "Number (integer or decimal).",
+    "unit": "km"
+  },
+  "absolute.uncertainty.velocity_trigger_depth_km": {
+    "meaning": "Depth uncertainty threshold that triggers velocity-sensitivity tests.",
+    "example": 3.0,
+    "format": "Number (integer or decimal).",
+    "unit": "km"
+  },
+  "absolute.workers": {
+    "meaning": "Number of parallel event-location worker processes.",
+    "example": 4,
+    "format": "Integer (no decimal point).",
+    "constraints": "minimum: 1."
+  },
+  "magnitude.waveform_layout": {
+    "meaning": "Waveform directory layout expected by the magnitude adapter; currently daily_sac.",
+    "example": "daily_sac",
+    "format": "Text choice: daily_sac."
+  },
+  "magnitude.relocated_only": {
+    "meaning": "Limit magnitude estimation to events retained in the relative catalog when enabled.",
+    "example": false,
+    "format": "Boolean: true or false."
+  },
+  "magnitude.workers": {
+    "meaning": "Number of parallel magnitude worker processes.",
+    "example": 2,
+    "format": "Integer (no decimal point).",
+    "constraints": "minimum: 1."
+  },
+  "magnitude.remove_instrument_response": {
+    "meaning": "Convert waveform counts to physical units using the matching instrument response.",
+    "example": true,
+    "format": "Boolean: true or false.",
+    "source": "https://docs.obspy.org/packages/autogen/obspy.core.trace.Trace.remove_response.html"
+  },
+  "magnitude.response_output": {
+    "meaning": "Physical units after response removal: DISP is m, VEL is m/s and ACC is m/s^2. Magnitude preprocessing must match the intended calibration.",
+    "example": "VEL",
+    "format": "Text choice: VEL, DISP, ACC.",
+    "source": "https://docs.obspy.org/packages/autogen/obspy.core.trace.Trace.remove_response.html"
+  },
+  "magnitude.response_water_level": {
+    "meaning": "Water-level stabilization of inverse response amplitude, in dB. Not a waveform amplitude or probability threshold.",
+    "example": 60.0,
+    "format": "Number (integer or decimal).",
+    "source": "https://docs.obspy.org/packages/autogen/obspy.core.trace.Trace.remove_response.html",
+    "unit": "dB"
+  },
+  "magnitude.response_prefilter_hz": {
+    "meaning": "Four response-removal taper corners [f1, f2, f3, f4] in Hz; strictly increasing and below Nyquist.",
+    "example": [
+      0.05,
+      0.1,
+      10.0,
+      15.0
+    ],
+    "format": "YAML list in square brackets; preserve the item order and element types.",
+    "source": "https://docs.obspy.org/packages/autogen/obspy.core.trace.Trace.remove_response.html",
+    "unit": "Hz"
+  },
+  "magnitude.response_minimum_station_coverage": {
+    "meaning": "Minimum fraction of required stations with valid matching response metadata.",
+    "example": 0.8,
+    "format": "Number (integer or decimal).",
+    "constraints": "greater than: 0; maximum: 1."
+  },
+  "magnitude.simulate_wood_anderson": {
+    "meaning": "Simulate the Wood-Anderson response before measuring local-magnitude amplitude.",
+    "example": true,
+    "format": "Boolean: true or false."
+  },
+  "magnitude.wood_anderson_gain": {
+    "meaning": "Gain used by the simulated Wood-Anderson response; keep consistent with the amplitude calibration.",
+    "example": 2080,
+    "format": "Integer (no decimal point)."
+  },
+  "magnitude.horizontal_component_pairs": {
+    "meaning": "Alternative pairs of horizontal component suffixes. Each pair requires two simultaneous matching traces.",
+    "example": [
+      [
+        "E",
+        "N"
+      ],
+      [
+        "2",
+        "1"
+      ]
+    ],
+    "format": "YAML list in square brackets; preserve the item order and element types."
+  },
+  "magnitude.horizontal_amplitude_method": {
+    "meaning": "Combine horizontal Wood-Anderson amplitudes: mean averages the two half peak-to-peak component amplitudes; max takes the larger; vector takes the maximum vector amplitude.",
+    "example": "mean",
+    "format": "Text choice: mean, max, vector."
+  },
+  "magnitude.signal_start_before_s": {
+    "meaning": "How far the signal-amplitude window begins before the selected phase arrival.",
+    "example": 0.5,
+    "format": "Number (integer or decimal).",
+    "unit": "s"
+  },
+  "magnitude.signal_window_s": {
+    "meaning": "Duration of the signal-amplitude measurement window.",
+    "example": 3.0,
+    "format": "Number (integer or decimal).",
+    "unit": "s"
+  },
+  "magnitude.noise_gap_s": {
+    "meaning": "Gap between the beginning of the signal window and the end of the preceding noise window, in seconds.",
+    "example": 0.5,
+    "format": "Number (integer or decimal).",
+    "unit": "s"
+  },
+  "magnitude.noise_window_s": {
+    "meaning": "Duration of the pre-arrival noise window used for SNR.",
+    "example": 3.0,
+    "format": "Number (integer or decimal).",
+    "unit": "s"
+  },
+  "magnitude.minimum_snr": {
+    "meaning": "Minimum signal-to-noise ratio for accepting a station amplitude.",
+    "example": 3.0,
+    "format": "Number (integer or decimal)."
+  },
+  "magnitude.minimum_distance_km": {
+    "meaning": "Minimum source-station distance for magnitude estimation.",
+    "example": 1.0,
+    "format": "Number (integer or decimal).",
+    "unit": "km"
+  },
+  "magnitude.maximum_distance_km": {
+    "meaning": "Maximum source-station distance for magnitude estimation.",
+    "example": 150.0,
+    "format": "Number (integer or decimal).",
+    "unit": "km"
+  },
+  "magnitude.minimum_stations": {
+    "meaning": "Minimum accepted station magnitudes needed to report an event magnitude.",
+    "example": 2,
+    "format": "Integer (no decimal point).",
+    "constraints": "minimum: 1."
+  },
+  "magnitude.station_outlier_mad_multiplier": {
+    "meaning": "MAD-based cutoff for rejecting outlying station magnitudes before event aggregation.",
+    "example": 3.5,
+    "format": "Number (integer or decimal)."
+  },
+  "magnitude.attenuation_relation": {
+    "meaning": "Regional distance-attenuation relation used to convert amplitude to local magnitude; select a supported regional calibration.",
+    "example": "bakun_joyner_1984",
+    "format": "Text choice: bakun_joyner_1984 or hutton_boore_1987."
+  },
+  "magnitude.allow_p_pick_fallback": {
+    "meaning": "Allow fallback timing when an appropriate S pick is missing, using the available P pick and velocity estimates.",
+    "example": true,
+    "format": "Boolean: true or false."
+  },
+  "magnitude.fallback_vp_km_s": {
+    "meaning": "P speed used for fallback phase-window timing; not a replacement for the location velocity model.",
+    "example": 6.0,
+    "format": "Number (integer or decimal).",
+    "unit": "km/s"
+  },
+  "magnitude.fallback_vs_km_s": {
+    "meaning": "S speed used for fallback phase-window timing; positive and below fallback Vp.",
+    "example": 3.5,
+    "format": "Number (integer or decimal).",
+    "unit": "km/s"
+  },
+  "magnitude.md.coefficients": {
+    "meaning": "Regional calibration for Md = a + b*log10(duration_s) + linear*duration_s + distance*distance_km + depth*depth_km, plus any station/component corrections. All five coefficients must be finite numbers. null is valid only while duration magnitude is not selected. Duration is in seconds and distance/depth in km.",
+    "example": null,
+    "format": "YAML mapping: {a: number, b: number, distance: number, depth: number, linear: number}, or null while inactive. Coefficients require regional calibration; no universal values are supplied.",
+    "applies": "Used when methods.magnitude is duration_magnitude."
+  },
+  "magnitude.md.channels": {
+    "meaning": "Channel codes eligible for coda-duration measurements.",
+    "example": [
+      "EHZ",
+      "HHZ"
+    ],
+    "format": "YAML list in square brackets; preserve the item order and element types.",
+    "applies": "Used when methods.magnitude is duration_magnitude."
+  },
+  "magnitude.md.filter_hz": {
+    "meaning": "Band-pass corner frequencies [low, high] in Hz for duration measurements.",
+    "example": [
+      1.0,
+      10.0
+    ],
+    "format": "YAML list in square brackets; preserve the item order and element types.",
+    "applies": "Used when methods.magnitude is duration_magnitude.",
+    "unit": "Hz"
+  },
+  "magnitude.md.filter_padding_s": {
+    "meaning": "Extra waveform padding for filtering, removed from the measurement interval.",
+    "example": 15.0,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.magnitude is duration_magnitude.",
+    "unit": "s"
+  },
+  "magnitude.md.termination_mode": {
+    "meaning": "Choose noise-relative or fixed-velocity threshold for determining coda termination.",
+    "example": "noise_relative",
+    "format": "Text choice: noise_relative or fixed_velocity.",
+    "applies": "Used when methods.magnitude is duration_magnitude."
+  },
+  "magnitude.md.noise_multiplier": {
+    "meaning": "Coda termination threshold relative to the measured noise level, active in noise_relative mode.",
+    "example": 3.0,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.magnitude is duration_magnitude."
+  },
+  "magnitude.md.fixed_rms_velocity_m_s": {
+    "meaning": "Absolute RMS velocity threshold for fixed-threshold coda termination; not used in noise_relative mode.",
+    "example": 1e-06,
+    "format": "Positive number in m/s for fixed-threshold mode, or null when inactive.",
+    "applies": "Used when methods.magnitude is duration_magnitude.",
+    "unit": "s"
+  },
+  "magnitude.md.noise_window_s": {
+    "meaning": "Length of the background-noise window used for duration estimation.",
+    "example": 20.0,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.magnitude is duration_magnitude.",
+    "unit": "s"
+  },
+  "magnitude.md.noise_gap_s": {
+    "meaning": "Separation of the noise window from the phase arrival.",
+    "example": 5.0,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.magnitude is duration_magnitude.",
+    "unit": "s"
+  },
+  "magnitude.md.rms_window_s": {
+    "meaning": "Width of the sliding RMS window used to detect coda termination.",
+    "example": 1.0,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.magnitude is duration_magnitude.",
+    "unit": "s"
+  },
+  "magnitude.md.hold_s": {
+    "meaning": "Required continuous below-threshold duration before declaring coda termination.",
+    "example": 5.0,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.magnitude is duration_magnitude.",
+    "unit": "s"
+  },
+  "magnitude.md.minimum_duration_s": {
+    "meaning": "Minimum accepted coda duration.",
+    "example": 10.0,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.magnitude is duration_magnitude.",
+    "unit": "s"
+  },
+  "magnitude.md.maximum_duration_s": {
+    "meaning": "Maximum coda search/acceptance duration.",
+    "example": 300.0,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.magnitude is duration_magnitude.",
+    "unit": "s"
+  },
+  "magnitude.md.after_s_s": {
+    "meaning": "Delay after the S arrival before searching for coda termination.",
+    "example": 5.0,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.magnitude is duration_magnitude.",
+    "unit": "s"
+  },
+  "magnitude.md.overlap_guard_s": {
+    "meaning": "Safety interval before the next event to avoid measuring overlapping coda.",
+    "example": 2.0,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.magnitude is duration_magnitude.",
+    "unit": "s"
+  },
+  "magnitude.md.minimum_snr": {
+    "meaning": "Minimum signal-to-noise ratio required for a valid duration measurement.",
+    "example": 5.0,
+    "format": "Number (integer or decimal).",
+    "applies": "Used when methods.magnitude is duration_magnitude."
+  },
+  "absolute_uncertainty.jackknife_sigma_multiplier": {
+    "meaning": "Multiplier converting the jackknife spread to the reported interval scale; 1.95996 corresponds to a normal 95% scale, not guaranteed actual coverage.",
+    "example": 1.95996398454,
+    "format": "Number (integer or decimal).",
+    "constraints": "greater than: 0."
+  },
+  "absolute_uncertainty.quality_grades.rms_s": {
+    "meaning": "Three increasing RMS cutoffs for quality grades A, B and C; worse values fall in D.",
+    "example": [
+      0.15,
+      0.3,
+      0.5
+    ],
+    "format": "YAML list in square brackets; preserve the item order and element types.",
+    "unit": "s"
+  },
+  "absolute_uncertainty.quality_grades.horizontal_km": {
+    "meaning": "Three increasing horizontal-uncertainty cutoffs for grades A, B and C.",
+    "example": [
+      1.0,
+      2.5,
+      5.0
+    ],
+    "format": "YAML list in square brackets; preserve the item order and element types.",
+    "unit": "km"
+  },
+  "absolute_uncertainty.quality_grades.depth_km": {
+    "meaning": "Three increasing depth-uncertainty cutoffs for grades A, B and C.",
+    "example": [
+      2.0,
+      5.0,
+      10.0
+    ],
+    "format": "YAML list in square brackets; preserve the item order and element types.",
+    "unit": "km"
+  },
+  "absolute_uncertainty.quality_grades.gap_deg": {
+    "meaning": "Three increasing azimuthal-gap cutoffs for grades A, B and C.",
+    "example": [
+      120.0,
+      180.0,
+      270.0
+    ],
+    "format": "YAML list in square brackets; preserve the item order and element types.",
+    "unit": "degrees"
+  },
+  "absolute_uncertainty.quality_grades.minimum_observations": {
+    "meaning": "Three decreasing minimum observation counts for grades A, B and C; unlike error cutoffs, larger counts are better.",
+    "example": [
+      12,
+      8,
+      4
+    ],
+    "format": "YAML list in square brackets; preserve the item order and element types."
+  },
+  "relocate.method": {
+    "meaning": "Relative-location workflow; this release uses hypodd.",
+    "example": "hypodd",
+    "format": "Text string."
+  },
+  "relocate.recover_origin_times": {
+    "meaning": "Legacy compatibility setting; current relative output already includes corrected origin times.",
+    "example": false,
+    "format": "Boolean: true or false."
+  },
+  "relocate.maximum_pairing_allocation_gb": {
+    "meaning": "Memory guard for ph2dt pairing arrays plus runtime allowance, in GiB. Raising it permits larger allocations; it does not reduce memory usage.",
+    "example": 8.0,
+    "format": "Number (integer or decimal).",
+    "unit": "GiB"
+  },
+  "relocate.cross_correlation.corr_method": {
+    "meaning": "Correlation algorithm used to measure differential arrival times between waveform pairs.",
+    "example": "sliding_window",
+    "format": "Text: sliding_window (the currently validated algorithm).",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled."
+  },
+  "relocate.cross_correlation.p_channels": {
+    "meaning": "Ordered channel codes eligible for P-wave correlation windows.",
+    "example": [
+      "HHZ",
+      "EHZ"
+    ],
+    "format": "YAML list in square brackets; preserve the item order and element types.",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled."
+  },
+  "relocate.cross_correlation.s_channels": {
+    "meaning": "Ordered channel codes eligible for S-wave correlation windows.",
+    "example": [
+      "HHN",
+      "HHE",
+      "EHN",
+      "EHE"
+    ],
+    "format": "YAML list in square brackets; preserve the item order and element types.",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled."
+  },
+  "relocate.cross_correlation.do_filter": {
+    "meaning": "Apply the configured band-pass filter before waveform correlation.",
+    "example": true,
+    "format": "Boolean: true or false.",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled."
+  },
+  "relocate.cross_correlation.bandpass": {
+    "meaning": "Band-pass settings [low_Hz, high_Hz, filter_order, zero_phase]. Frequencies must lie below Nyquist; order is a positive integer and zero_phase is Boolean.",
+    "example": [
+      1.0,
+      10.0,
+      4,
+      true
+    ],
+    "format": "YAML list in square brackets; preserve the item order and element types.",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled.",
+    "constraints": "minimum list length: 4; maximum list length: 4."
+  },
+  "relocate.cross_correlation.do_resample": {
+    "meaning": "Resample waveform segments to a common sampling rate before correlation.",
+    "example": true,
+    "format": "Boolean: true or false.",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled."
+  },
+  "relocate.cross_correlation.resample_fs": {
+    "meaning": "Sampling rate after resampling, in Hz; filter corners must remain below half this rate.",
+    "example": 100.0,
+    "format": "Number (integer or decimal).",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled."
+  },
+  "relocate.cross_correlation.p_window_s.pre": {
+    "meaning": "P-wave template duration before its picked arrival.",
+    "example": 0.1,
+    "format": "Number (integer or decimal).",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled.",
+    "unit": "s"
+  },
+  "relocate.cross_correlation.p_window_s.post": {
+    "meaning": "P-wave template duration after its picked arrival.",
+    "example": 0.6,
+    "format": "Number (integer or decimal).",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled.",
+    "unit": "s"
+  },
+  "relocate.cross_correlation.p_window_s.search": {
+    "meaning": "Allowed time-lag search around the P-phase differential-time prediction.",
+    "example": 0.3,
+    "format": "Number (integer or decimal).",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled.",
+    "unit": "s"
+  },
+  "relocate.cross_correlation.s_window_s.pre": {
+    "meaning": "S-wave template duration before its picked arrival.",
+    "example": 0.2,
+    "format": "Number (integer or decimal).",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled.",
+    "unit": "s"
+  },
+  "relocate.cross_correlation.s_window_s.post": {
+    "meaning": "S-wave template duration after its picked arrival.",
+    "example": 1.0,
+    "format": "Number (integer or decimal).",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled.",
+    "unit": "s"
+  },
+  "relocate.cross_correlation.s_window_s.search": {
+    "meaning": "Allowed time-lag search around the S-phase differential-time prediction.",
+    "example": 0.4,
+    "format": "Number (integer or decimal).",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled.",
+    "unit": "s"
+  },
+  "relocate.cross_correlation.threshold": {
+    "meaning": "Minimum raw normalized correlation coefficient for accepting a measurement. Stored differential-time weights may differ after weighting.",
+    "example": 0.75,
+    "format": "Number (integer or decimal).",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled."
+  },
+  "relocate.cross_correlation.p_threshold": {
+    "meaning": "P-specific correlation threshold; null inherits threshold.",
+    "example": 0.8,
+    "format": "Number between 0 and 1, or null for the documented inherited/model threshold.",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled."
+  },
+  "relocate.cross_correlation.s_threshold": {
+    "meaning": "S-specific correlation threshold; null inherits threshold.",
+    "example": 0.75,
+    "format": "Number between 0 and 1, or null for the documented inherited/model threshold.",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled."
+  },
+  "relocate.cross_correlation.max_correction_s.p": {
+    "meaning": "Largest accepted P differential-time correction relative to the pick-based lag.",
+    "example": 0.3,
+    "format": "Number (integer or decimal).",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled.",
+    "unit": "s"
+  },
+  "relocate.cross_correlation.max_correction_s.s": {
+    "meaning": "Largest accepted S differential-time correction relative to the pick-based lag.",
+    "example": 0.4,
+    "format": "Number (integer or decimal).",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled.",
+    "unit": "s"
+  },
+  "relocate.cross_correlation.peak_edge_margin_s": {
+    "meaning": "Reject peaks too close to the time-lag search boundary by this margin.",
+    "example": 0.05,
+    "format": "Number (integer or decimal).",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled.",
+    "unit": "s"
+  },
+  "relocate.cross_correlation.peak_exclusion_s": {
+    "meaning": "Excluded time interval around the best peak when searching for a competing peak.",
+    "example": 0.12,
+    "format": "Number (integer or decimal).",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled.",
+    "unit": "s"
+  },
+  "relocate.cross_correlation.minimum_peak_margin": {
+    "meaning": "Minimum difference between the best correlation peak and a competing peak; rejects ambiguous lag measurements.",
+    "example": 0.05,
+    "format": "Number (integer or decimal).",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled."
+  },
+  "relocate.cross_correlation.snr_enabled": {
+    "meaning": "Apply signal-to-noise screening before accepting waveform-pair measurements.",
+    "example": true,
+    "format": "Boolean: true or false.",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled."
+  },
+  "relocate.cross_correlation.snr_threshold": {
+    "meaning": "Minimum waveform signal-to-noise ratio for correlation input.",
+    "example": 3.0,
+    "format": "Number (integer or decimal).",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled."
+  },
+  "relocate.cross_correlation.snr_noise_window_s": {
+    "meaning": "Noise interval [start, end] relative to the phase arrival; negative offsets precede the pick.",
+    "example": [
+      -1.5,
+      -0.5
+    ],
+    "format": "YAML list in square brackets; preserve the item order and element types.",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled.",
+    "unit": "s"
+  },
+  "relocate.cross_correlation.snr_signal_window_s.P": {
+    "meaning": "P-wave signal interval [start, end] relative to the P arrival.",
+    "example": [
+      0.0,
+      0.6
+    ],
+    "format": "YAML list in square brackets; preserve the item order and element types.",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled.",
+    "unit": "s"
+  },
+  "relocate.cross_correlation.snr_signal_window_s.S": {
+    "meaning": "S-wave signal interval [start, end] relative to the S arrival.",
+    "example": [
+      0.0,
+      1.0
+    ],
+    "format": "YAML list in square brackets; preserve the item order and element types.",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled.",
+    "unit": "s"
+  },
+  "relocate.cross_correlation.minimum_observations_per_pair": {
+    "meaning": "Minimum retained differential-time observations for an event pair.",
+    "example": 4,
+    "format": "Integer (no decimal point).",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled."
+  },
+  "relocate.cross_correlation.minimum_stations_per_pair": {
+    "meaning": "Minimum distinct physical stations contributing valid observations to an event pair.",
+    "example": 3,
+    "format": "Integer (no decimal point).",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled."
+  },
+  "relocate.cross_correlation.minimum_p_observations_per_pair": {
+    "meaning": "Minimum retained P differential-time observations for an event pair; zero disables this extra minimum.",
+    "example": 0,
+    "format": "Integer (no decimal point).",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled."
+  },
+  "relocate.cross_correlation.minimum_s_observations_per_pair": {
+    "meaning": "Minimum retained S differential-time observations for an event pair; zero disables this extra minimum.",
+    "example": 0,
+    "format": "Integer (no decimal point).",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled."
+  },
+  "relocate.cross_correlation.maximum_pair_lag_mad_s": {
+    "meaning": "Maximum MAD of the accepted pair's lag corrections; screens inconsistent measurements.",
+    "example": 0.15,
+    "format": "Number (integer or decimal).",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled.",
+    "unit": "s"
+  },
+  "relocate.cross_correlation.maximum_magnitude_difference": {
+    "meaning": "Maximum event magnitude difference allowed for a waveform pair when magnitudes are available.",
+    "example": 1.5,
+    "format": "Number (integer or decimal).",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled."
+  },
+  "relocate.cross_correlation.require_pair_magnitudes": {
+    "meaning": "Reject a pair if its magnitudes are unavailable, rather than skipping the magnitude-difference test.",
+    "example": false,
+    "format": "Boolean: true or false.",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled."
+  },
+  "relocate.cross_correlation.io_batch": {
+    "meaning": "Number of event-pair work items processed per I/O batch; affects memory and throughput.",
+    "example": 4000,
+    "format": "Integer (no decimal point).",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled."
+  },
+  "relocate.cross_correlation.day_cache_mb": {
+    "meaning": "In-memory daily waveform cache limit, in MiB.",
+    "example": 512,
+    "format": "Integer (no decimal point).",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled.",
+    "unit": "MiB"
+  },
+  "relocate.cross_correlation.use_gpu": {
+    "meaning": "Enable GPU correlation when supported; requires a compatible device and dependencies.",
+    "example": false,
+    "format": "Boolean: true or false.",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled."
+  },
+  "relocate.cross_correlation.gpu_device": {
+    "meaning": "Zero-based GPU device index used when GPU correlation is enabled.",
+    "example": 0,
+    "format": "Integer (no decimal point).",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled."
+  },
+  "relocate.cross_correlation.gpu_batch": {
+    "meaning": "Number of correlation items per GPU batch; reduce if device memory is insufficient.",
+    "example": 4096,
+    "format": "Integer (no decimal point).",
+    "applies": "Used for waveform CC when stages.relative and stages.cross_correlation are enabled."
+  },
+  "bootstrap.method": {
+    "meaning": "Uncertainty approach: rerun the existing relative-location network with resampled observations.",
+    "example": "hypodd_resampling",
+    "format": "Text string."
+  },
+  "bootstrap.samples": {
+    "meaning": "Number of resampling trials. At least 3 are required by this release; larger ensembles give more stable uncertainty estimates at greater cost.",
+    "example": 3,
+    "format": "Integer (no decimal point).",
+    "constraints": "minimum: 3."
+  },
+  "bootstrap.seed": {
+    "meaning": "Integer random seed used for repeatable resampling.",
+    "example": 42,
+    "format": "Integer (no decimal point)."
+  },
+  "bootstrap.iteration_timeout_s": {
+    "meaning": "Maximum elapsed time for one bootstrap resampling trial, not the whole batch. Use Inf to allow a trial to finish without a time limit.",
+    "example": "Inf",
+    "format": "Positive integer seconds, or Inf (case-insensitive).",
+    "unit": "s",
+    "constraints": "Finite values must be positive whole seconds. Inf disables the timeout; NaN, negative values and zero are invalid."
+  },
+  "bootstrap.minimum_success_fraction": {
+    "meaning": "Minimum successful trials divided by all requested trials. Failed and timed-out trials count toward the requested total.",
+    "example": 0.8,
+    "format": "Number (integer or decimal)."
+  },
+  "bootstrap.minimum_event_fraction": {
+    "meaning": "For each event, the minimum fraction of all requested trials that returned a valid solution for that event. At least three valid trials are also required.",
+    "example": 0.8,
+    "format": "Number (integer or decimal)."
+  },
+  "runtime.seisbench_environment": {
+    "meaning": "Optional Conda environment name for picking; empty text uses the active workflow Python environment.",
+    "example": "",
+    "format": "Text string."
+  },
+  "versions.inputs.download": {
+    "meaning": "Upstream version to use. The default is v1. Select a completed version or a matching output in this run. auto and latest enable automatic selection.",
+    "example": "v1",
+    "format": "Text: auto or an existing stage version label."
+  },
+  "versions.inputs.pick": {
+    "meaning": "Upstream version to use. The default is v1. Select a completed version or a matching output in this run. auto and latest enable automatic selection.",
+    "example": "v1",
+    "format": "Text: auto or an existing stage version label."
+  },
+  "versions.inputs.associate": {
+    "meaning": "Upstream version to use. The default is v1. Select a completed version or a matching output in this run. auto and latest enable automatic selection.",
+    "example": "v1",
+    "format": "Text: auto or an existing stage version label."
+  },
+  "versions.inputs.absolute": {
+    "meaning": "Upstream version to use. The default is v1. Select a completed version or a matching output in this run. auto and latest enable automatic selection.",
+    "example": "v1",
+    "format": "Text: auto or an existing stage version label."
+  },
+  "versions.inputs.magnitude": {
+    "meaning": "Upstream version to use. The default is v1. Select a completed version or a matching output in this run. auto and latest enable automatic selection.",
+    "example": "v1",
+    "format": "Text: auto or an existing stage version label."
+  },
+  "versions.inputs.absolute_uncertainty": {
+    "meaning": "Upstream version to use. The default is v1. Select a completed version or a matching output in this run. auto and latest enable automatic selection.",
+    "example": "v1",
+    "format": "Text: auto or an existing stage version label."
+  },
+  "versions.inputs.relocate": {
+    "meaning": "Upstream version to use. The default is v1. Select a completed version or a matching output in this run. auto and latest enable automatic selection.",
+    "example": "v1",
+    "format": "Text: auto or an existing stage version label."
+  },
+  "versions.inputs.bootstrap": {
+    "meaning": "Upstream version to use. The default is v1. Select a completed version or a matching output in this run. auto and latest enable automatic selection.",
+    "example": "v1",
+    "format": "Text: auto or an existing stage version label."
+  },
+  "versions.inputs.ct": {
+    "meaning": "Upstream ct version to reuse. auto follows the selected run and then the latest completed compatible version; otherwise choose an existing version name.",
+    "example": "auto",
+    "format": "Text: auto or an existing stage version label."
+  },
+  "versions.inputs.cc": {
+    "meaning": "Upstream cc version to reuse. auto follows the selected run and then the latest completed compatible version; otherwise choose an existing version name.",
+    "example": "auto",
+    "format": "Text: auto or an existing stage version label."
+  },
+  "versions.outputs.download": {
+    "meaning": "Output version for this stage. A regular run replaces this version. Enter a new name such as v2 to preserve v1.",
+    "example": "v1",
+    "format": "Text: 1–48 letters, numbers, underscores, dots, or hyphens. Start with a letter or number."
+  },
+  "versions.outputs.pick": {
+    "meaning": "Output version for this stage. A regular run replaces this version. Enter a new name such as v2 to preserve v1.",
+    "example": "v1",
+    "format": "Text: 1–48 letters, numbers, underscores, dots, or hyphens. Start with a letter or number."
+  },
+  "versions.outputs.associate": {
+    "meaning": "Output version for this stage. A regular run replaces this version. Enter a new name such as v2 to preserve v1.",
+    "example": "v1",
+    "format": "Text: 1–48 letters, numbers, underscores, dots, or hyphens. Start with a letter or number."
+  },
+  "versions.outputs.absolute": {
+    "meaning": "Output version for this stage. A regular run replaces this version. Enter a new name such as v2 to preserve v1.",
+    "example": "v1",
+    "format": "Text: 1–48 letters, numbers, underscores, dots, or hyphens. Start with a letter or number."
+  },
+  "versions.outputs.magnitude": {
+    "meaning": "Output version for this stage. A regular run replaces this version. Enter a new name such as v2 to preserve v1.",
+    "example": "v1",
+    "format": "Text: 1–48 letters, numbers, underscores, dots, or hyphens. Start with a letter or number."
+  },
+  "versions.outputs.absolute_uncertainty": {
+    "meaning": "Output version for this stage. A regular run replaces this version. Enter a new name such as v2 to preserve v1.",
+    "example": "v1",
+    "format": "Text: 1–48 letters, numbers, underscores, dots, or hyphens. Start with a letter or number."
+  },
+  "versions.outputs.relocate": {
+    "meaning": "Output version for this stage. A regular run replaces this version. Enter a new name such as v2 to preserve v1.",
+    "example": "v1",
+    "format": "Text: 1–48 letters, numbers, underscores, dots, or hyphens. Start with a letter or number."
+  },
+  "versions.outputs.bootstrap": {
+    "meaning": "Output version for this stage. A regular run replaces this version. Enter a new name such as v2 to preserve v1.",
+    "example": "v1",
+    "format": "Text: 1–48 letters, numbers, underscores, dots, or hyphens. Start with a letter or number."
+  },
+  "versions.notes.download": {
+    "meaning": "Optional description of this stage version, recorded with its output; does not change numerical parameters.",
+    "example": "",
+    "format": "Text string."
+  },
+  "versions.notes.pick": {
+    "meaning": "Optional description of this stage version, recorded with its output; does not change numerical parameters.",
+    "example": "",
+    "format": "Text string."
+  },
+  "versions.notes.associate": {
+    "meaning": "Optional description of this stage version, recorded with its output; does not change numerical parameters.",
+    "example": "",
+    "format": "Text string."
+  },
+  "versions.notes.absolute": {
+    "meaning": "Optional description of this stage version, recorded with its output; does not change numerical parameters.",
+    "example": "",
+    "format": "Text string."
+  },
+  "versions.notes.magnitude": {
+    "meaning": "Optional description of this stage version, recorded with its output; does not change numerical parameters.",
+    "example": "",
+    "format": "Text string."
+  },
+  "versions.notes.absolute_uncertainty": {
+    "meaning": "Optional description of this stage version, recorded with its output; does not change numerical parameters.",
+    "example": "",
+    "format": "Text string."
+  },
+  "versions.notes.relocate": {
+    "meaning": "Optional description of this stage version, recorded with its output; does not change numerical parameters.",
+    "example": "",
+    "format": "Text string."
+  },
+  "versions.notes.bootstrap": {
+    "meaning": "Optional description of this stage version, recorded with its output; does not change numerical parameters.",
+    "example": "",
+    "format": "Text string."
+  },
+  "format": {
+    "meaning": "Project configuration format identifier; keep the supported value unchanged.",
+    "example": "pyquakeloc.project.1.2",
+    "format": "Text string."
+  },
+  "relocate.hypodd.ph2dt": {
+    "meaning": "Native ph2dt parameter block. Keep the seven columns in this exact order:\nMINWGHT: minimum accepted pick weight.\nMAXDIST: maximum station distance from an event pair, km.\nMAXSEP: maximum hypocentral separation of paired events, km.\nMAXNGH: maximum neighbors per event.\nMINLNK: minimum observations defining a neighbor link.\nMINOBS: minimum observations saved per pair.\nMAXOBS: maximum observations saved per pair.\nUse a YAML literal block (|) with * comment lines and one numeric row. Do not insert filenames; the workflow generates the required input paths.",
+    "example": "* MINWGHT MAXDIST MAXSEP MAXNGH MINLNK MINOBS MAXOBS\n        0     200     10     30      8      8     50\n",
+    "format": "Multiline native control text. In YAML use | and indent every line. In the editor enter the text directly.",
+    "source": "https://pubs.usgs.gov/of/2001/0113/pdf/hypoDD.pdf"
+  },
+  "relocate.hypodd.control": {
+    "meaning": "Native hypoDD controls; preserve record and column order:\nIDAT IPHA DIST: data type (1=CC, 2=CT, 3=both), phase type (1=P, 2=S, 3=both), station distance limit in km.\nOBSCC OBSCT: minimum CC/CT links used for clustering.\nISTART ISOLV NSET: start mode (1=cluster centroid, 2=catalog), solver (1=SVD, 2=LSQR), number of weighting rows.\nEach weighting row: NITER WTCCP WTCCS WRCC WDCC WTCTP WTCTS WRCT WDCT DAMP.\nNITER is the iterations in this set; WT* are relative P/S weights; WR* are residual cutoffs; WD* are interevent-distance cutoffs in km; DAMP is LSQR damping. Negative native cutoff values disable the corresponding cutoff. DAMP does not stabilize an SVD solve.\nCID: cluster to relocate (0 selects all). ID: optional event-ID list.\nNSET must match the number of weighting rows. Basic solver/data choices and native controls must agree. I/O paths and velocity model records are generated by the workflow.",
+    "example": "* IDAT IPHA DIST\n     3    3  200\n* OBSCC OBSCT\n      4     0\n* ISTART ISOLV NSET\n       2     2    5\n* NITER WTCCP WTCCS WRCC WDCC WTCTP WTCTS WRCT WDCT DAMP\n      4  0.01  0.01   -9   -9     1   0.5    6   20  100\n      4  0.15  0.05  0.8   10     1   0.5    3   15  100\n      4  0.25   0.1  0.5    8     1   0.4    2   12   90\n      4  0.35  0.15  0.3    6   0.9   0.3    1   10   90\n      4  0.35  0.15 0.15    5   0.8   0.3  0.5    8   80\n* CID\n    0\n* ID\n",
+    "format": "Multiline native control text. In YAML use | and indent every line. In the editor enter the text directly.",
+    "source": "https://pubs.usgs.gov/of/2001/0113/pdf/hypoDD.pdf"
+  },
+  "model.id": {
+    "meaning": "Descriptive ID for the shared velocity model; it does not select or download a model.",
+    "example": "regional_1d",
+    "format": "Text label."
+  },
+  "model.s_wave.representation": {
+    "meaning": "velocity_nodes reads an explicit Vs column; affine_p_travel_time computes T_S = scale * T_P + offset_s. Choose exactly one representation.",
+    "example": "velocity_nodes",
+    "format": "Text: velocity_nodes or affine_p_travel_time.",
+    "applies": "Explicit Vs nodes and the affine P-to-S travel-time relation are alternatives; only the selected representation is active. Active only in stages selecting 1d; 0d uses homogeneous Vs."
+  },
+  "model.s_wave.scale": {
+    "meaning": "Dimensionless multiplier in T_S = scale * T_P + offset_s; active only in affine_p_travel_time mode.",
+    "example": 1.716,
+    "format": "Numeric value; units and constraints are stated above.",
+    "unit": "dimensionless",
+    "applies": "Explicit Vs nodes and the affine P-to-S travel-time relation are alternatives; only the selected representation is active. Active only in stages selecting 1d; 0d uses homogeneous Vs."
+  },
+  "model.s_wave.offset_s": {
+    "meaning": "Additive S travel-time offset in seconds; active only in affine_p_travel_time mode. This is not a velocity or depth correction. Formula: T_S = scale * T_P + offset_s.",
+    "example": 0.557,
+    "format": "Numeric value; units and constraints are stated above.",
+    "unit": "s",
+    "applies": "Explicit Vs nodes and the affine P-to-S travel-time relation are alternatives; only the selected representation is active. Active only in stages selecting 1d; 0d uses homogeneous Vs."
+  },
+  "model.nodes.depth_km": {
+    "meaning": "Velocity-node depth below mean sea level, positive downward, in km. First depth is 0 and subsequent depths strictly increase.",
+    "example": 5.0,
+    "format": "Numeric value; units and constraints are stated above.",
+    "unit": "km"
+  },
+  "model.nodes.vp_km_s": {
+    "meaning": "P-wave speed at the node in km/s; must be positive and greater than Vs when explicit Vs is used.",
+    "example": 5.8,
+    "format": "Numeric value; units and constraints are stated above.",
+    "unit": "km/s"
+  },
+  "model.nodes.vs_km_s": {
+    "meaning": "S-wave speed at the node in km/s; require 0 < Vs < Vp in velocity_nodes mode. Inactive in affine mode.",
+    "example": 3.35,
+    "format": "Numeric value; units and constraints are stated above.",
+    "unit": "km/s"
+  },
+  "model.grid.spacing_km": {
+    "meaning": "Travel-time table grid spacing, in km. This is separate from PyOcto association and location cell sizes. Changing it does not change the analytic 0D solver times.",
+    "example": 0.5,
+    "format": "Numeric value; units and constraints are stated above.",
+    "unit": "km"
+  },
+  "model.grid.maximum_horizontal_distance_km": {
+    "meaning": "Maximum modeled horizontal event-station distance in km. Cover the full requested event/station geometry and engine cutoff distances.",
+    "example": 150.0,
+    "format": "Numeric value; units and constraints are stated above.",
+    "unit": "km"
+  },
+  "model.grid.maximum_depth_km": {
+    "meaning": "Deepest modeled travel-time depth in km. Cover both physical model nodes and the event solve-depth interval.",
+    "example": 40.0,
+    "format": "Numeric value; units and constraints are stated above.",
+    "unit": "km"
+  },
+  "magnitude.md.coefficients.a": {
+    "meaning": "Intercept of the regional coda-duration magnitude formula.",
+    "format": "Finite numeric coefficient; use a documented regional calibration.",
+    "applies": "Used when methods.magnitude is duration_magnitude."
+  },
+  "magnitude.md.coefficients.b": {
+    "meaning": "Multiplier of log10(duration in seconds).",
+    "format": "Finite numeric coefficient; use a documented regional calibration.",
+    "applies": "Used when methods.magnitude is duration_magnitude."
+  },
+  "magnitude.md.coefficients.distance": {
+    "meaning": "Coefficient multiplying source-station distance in km.",
+    "format": "Finite numeric coefficient; use a documented regional calibration.",
+    "applies": "Used when methods.magnitude is duration_magnitude."
+  },
+  "magnitude.md.coefficients.depth": {
+    "meaning": "Coefficient multiplying source depth in km.",
+    "format": "Finite numeric coefficient; use a documented regional calibration.",
+    "applies": "Used when methods.magnitude is duration_magnitude."
+  },
+  "magnitude.md.coefficients.linear": {
+    "meaning": "Coefficient multiplying coda duration in seconds.",
+    "format": "Finite numeric coefficient; use a documented regional calibration.",
+    "applies": "Used when methods.magnitude is duration_magnitude."
+  },
+  "model.type": {
+    "meaning": "Shared default model: 0d uses the fixed P/S velocities defined below; 1d uses depth-dependent velocity nodes. Each stage may explicitly select 0d or 1d instead of inheriting this default.",
+    "format": "Choice: 0d or 1d.",
+    "example": "1d"
+  },
+  "model.homogeneous.vp_km_s": {
+    "meaning": "P velocity of the uniform 0D medium. Enter it once here for every stage selecting 0d. Require Vp > Vs > 0; separate from 1D depth-node velocities.",
+    "format": "Positive number in km/s.",
+    "example": 6.0,
+    "unit": "km/s"
+  },
+  "model.homogeneous.vs_km_s": {
+    "meaning": "S velocity of the uniform 0D medium. Enter it once here for every stage selecting 0d. Require Vp > Vs > 0; separate from 1D depth-node velocities.",
+    "format": "Positive number in km/s.",
+    "example": 3.5,
+    "unit": "km/s"
+  },
+  "velocity_model.stages.associate": {
+    "meaning": "Velocity model used for associate. shared inherits model.type; 0d selects the fixed homogeneous Vp/Vs; 1d selects the depth-dependent nodes from the same shared file. This changes the travel-time backend, not the event search grid.",
+    "format": "Choice: shared, 0d, 1d.",
+    "example": "shared"
+  },
+  "velocity_model.stages.absolute": {
+    "meaning": "Velocity model used for absolute. shared inherits model.type; 0d selects the fixed homogeneous Vp/Vs; 1d selects the depth-dependent nodes from the same shared file. This changes the travel-time backend, not the event search grid.",
+    "format": "Choice: shared, 0d, 1d.",
+    "example": "shared"
+  },
+  "velocity_model.stages.relocate": {
+    "meaning": "Velocity model used for relocate. shared inherits model.type; 0d selects the fixed homogeneous Vp/Vs; 1d selects the depth-dependent nodes from the same shared file. This changes the travel-time backend, not the event search grid.",
+    "format": "Choice: shared, 0d, 1d.",
+    "example": "shared"
+  }
+}

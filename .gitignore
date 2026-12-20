@@ -221,3 +221,44 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# PyQuakeLoc
+# Local project data and generated outputs
+/results/*
+!/results/README.md
+/data/*
+!/data/README.md
+*.whl
+!/data/model_weights/
+!/data/waveforms/
+/data/waveforms/*
+!/data/waveforms/README.md
+/test-results/
+cache_low_snr.txt
+cache_miss_files.txt
+*.sac
+*.SAC
+*.mseed
+*.log
+# Local environments, secrets, and editor files
+.env
+.env.*
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.nb[ci]
+.pytest_cache/
+.cache/
+.DS_Store
+.idea/
+.vscode/
+/launcher/online_python.txt
+/launcher/.components.lock
+/data/model_weights/models/
+/pyquakeloc/engines/5_relocate/hypoDD
+/pyquakeloc/engines/5_relocate/methodTypes
+/pyquakeloc/engines/5_relocate/ph2dt
+/pyquakeloc/engines/5_relocate/utility
+/pyquakeloc/engines/5_relocate/runOptions
+/pyquakeloc/engines/5_relocate/run.py

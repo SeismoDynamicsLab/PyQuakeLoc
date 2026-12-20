@@ -1,0 +1,11 @@
+# Template: replace author and repository fields before public release.
+cff-version: 1.2.0
+message: "Please cite this software and the underlying numerical programs."
+title: "pyquakeloc: a configurable earthquake location workflow"
+version: "1.0.0"
+type: software
+# authors:
+#   - family-names: "AUTHOR FAMILY NAME"
+#     given-names: "AUTHOR GIVEN NAME"
+# repository-code: "CONFIRMED PUBLIC REPOSITORY URL"
+# license: "OWNER-CHOSEN SPDX IDENTIFIER"

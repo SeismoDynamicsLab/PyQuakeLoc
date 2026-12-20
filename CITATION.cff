@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite the version of PyQuakeLoc used in your study and the methods you selected."
+type: software
+title: PyQuakeLoc
+authors:
+  - name: SeismoDynamicsLab
+version: "1.0.0"
+repository-code: "https://github.com/SeismoDynamicsLab/PyQuakeLoc"

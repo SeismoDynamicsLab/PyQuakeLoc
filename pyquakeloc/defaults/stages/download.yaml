@@ -1,0 +1,20 @@
+download:
+  enabled: true
+  reuse_existing: false
+  provider: NCEDC
+  waveform_format: SAC
+  networks:
+  - '*'
+  channels:
+  - HH?
+  - EH?
+  location_codes:
+  - '*'
+  - ''
+  chunk_days: 1
+  workers: 8
+  retries: 2
+  minimum_station_success_fraction: 0.8
+  restrictions:
+    minimum_length: 0.9
+    reject_channels_with_gaps: false

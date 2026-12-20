@@ -1,0 +1,26 @@
+profile:
+  name: new_region
+  region: template
+  description: Copy and configure region, model and response paths; all workflow stages
+    enabled.
+overrides:
+  project:
+    name: new_region
+    data_dir: ../data/new_region
+    output_dir: ../results/new_region
+  absolute:
+    enabled: true
+  relocate:
+    method: hypodd
+    enabled: true
+  magnitude:
+    enabled: true
+    response_file: resources/responses/replace_me.xml
+  absolute_uncertainty:
+    enabled: true
+  bootstrap:
+    enabled: true
+    samples: 20
+  region:
+    start_time: '2026-01-01T00:00:00Z'
+    end_time: '2026-01-02T00:00:00Z'

@@ -1,0 +1,1 @@
+"""pyquakeloc absolute-location package."""

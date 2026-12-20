@@ -1,0 +1,173 @@
+{
+  "repository": "https://github.com/katie-biegel/relocDD-py",
+  "commit": "323071ac720ee0e5423592ede50be87bb8944db1",
+  "archive_sha256": "da826620af2c3de410dae9dfc6711ad00fb10dad8b83ca7f5632ea109b48c31c",
+  "installed_utc": "2026-09-22T06:57:30.140364+00:00",
+  "policy": "Unmodified upstream source. No monkey patches or solver fallbacks.",
+  "files": {
+    "LICENSE.relocDD-py.txt": {
+      "upstream_path": "LICENSE.txt",
+      "sha256": "8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b"
+    },
+    "UPSTREAM_README.md": {
+      "upstream_path": "README.md",
+      "sha256": "32807210906b01473bf0378c592e930639c8e43efbb41923baed87153dec5f31"
+    },
+    "RelocDD_QuickStart.pdf": {
+      "upstream_path": "RelocDD_QuickStart.pdf",
+      "sha256": "160e27fe1072407d0b14a77e6d685b810079719357f8ebcea58035828f87344d"
+    },
+    "hypoDD/__init__.py": {
+      "upstream_path": "hypoDD/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hypoDD/hypoDD.py": {
+      "upstream_path": "hypoDD/hypoDD.py",
+      "sha256": "305141c1fa10267ed0c43bbddf452997b2ccf59159f2d270a9a51be8d96cc8fa"
+    },
+    "hypoDD/hypoDD_files.py": {
+      "upstream_path": "hypoDD/hypoDD_files.py",
+      "sha256": "f6320b04ccc9cb50586fb51d7168d01fc258ab5c04f4a7934aef8fd6f52aadaf"
+    },
+    "hypoDD/hypoDD_functions.py": {
+      "upstream_path": "hypoDD/hypoDD_functions.py",
+      "sha256": "21301b54199197b15d4c983b938f8337daebff1d2ef21727a4cb82d3239b2e3b"
+    },
+    "hypoDD/inversion.py": {
+      "upstream_path": "hypoDD/inversion.py",
+      "sha256": "0ecaf530a2f34148c7dbb9630cf87277addd33a330660cf325ee3dd082a37161"
+    },
+    "methodTypes/__init__.py": {
+      "upstream_path": "methodTypes/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "methodTypes/doublePair/__init__.py": {
+      "upstream_path": "methodTypes/doublePair/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "methodTypes/doublePair/hypoDD_doub.py": {
+      "upstream_path": "methodTypes/doublePair/hypoDD_doub.py",
+      "sha256": "5e6a4c28fbb13ce7e6307c97885d3872c2a1ff44a2dfb3f17f20f3c5ced90ac6"
+    },
+    "methodTypes/doublePair/ph2dt_doub.py": {
+      "upstream_path": "methodTypes/doublePair/ph2dt_doub.py",
+      "sha256": "76895f63d09cf7434a06abd48bdc4a11b0814f298ae86e1d6b354dfad90348d4"
+    },
+    "methodTypes/eventPair/__init__.py": {
+      "upstream_path": "methodTypes/eventPair/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "methodTypes/eventPair/hypoDD_ev.py": {
+      "upstream_path": "methodTypes/eventPair/hypoDD_ev.py",
+      "sha256": "9740bcbd8b44cb90bb2122f38df1f39a4384a94da7b66935819a6281c9d768ba"
+    },
+    "methodTypes/eventPair/ph2dt_ev.py": {
+      "upstream_path": "methodTypes/eventPair/ph2dt_ev.py",
+      "sha256": "bf22991c75921a45b171060bcefe656171cbeec3bbeae15cceccf42edc9ec2ac"
+    },
+    "methodTypes/stationPair/__init__.py": {
+      "upstream_path": "methodTypes/stationPair/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "methodTypes/stationPair/hypoDD_stat.py": {
+      "upstream_path": "methodTypes/stationPair/hypoDD_stat.py",
+      "sha256": "810ba60c8619b9abcd1b63c329306293ab9bfaa95e7cbbcf9fdfeaa7fd71faa7"
+    },
+    "methodTypes/stationPair/ph2dt_stat.py": {
+      "upstream_path": "methodTypes/stationPair/ph2dt_stat.py",
+      "sha256": "a33cd436fc36819a561f28675d06f0f6d261bbc5adf65ea93bdaa4bcc53761df"
+    },
+    "ph2dt/__init__.py": {
+      "upstream_path": "ph2dt/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ph2dt/ph2dt.py": {
+      "upstream_path": "ph2dt/ph2dt.py",
+      "sha256": "b89de89eee7766a6b8c49c45fd036be0e1e91f0c627c94c5b737c84f2349a101"
+    },
+    "ph2dt/ph2dt_files.py": {
+      "upstream_path": "ph2dt/ph2dt_files.py",
+      "sha256": "eb485e2627308ef061efe90dee99e25450df0e6df57dfc90c6448ddadc43b23f"
+    },
+    "ph2dt/ph2dt_subfunc.py": {
+      "upstream_path": "ph2dt/ph2dt_subfunc.py",
+      "sha256": "5bb419f6d6d4b7269215446d4cb933d78c1e69ba1f894c67d69d2a262b8963ea"
+    },
+    "run.py": {
+      "upstream_path": "run.py",
+      "sha256": "fa93884dca06fb2af204979487f8fd7edc118dc2024ac03208fcd7e84e950c4f"
+    },
+    "runOptions/__init__.py": {
+      "upstream_path": "runOptions/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runOptions/bootstrap.py": {
+      "upstream_path": "runOptions/bootstrap.py",
+      "sha256": "791c859d2a2fa7d44b0095f9dde0641f7ed3d10336c6f30ad65186b1415cc602"
+    },
+    "runOptions/bootstrap_mpi.py": {
+      "upstream_path": "runOptions/bootstrap_mpi.py",
+      "sha256": "272366f9bb2db0451489f6fb21f899a8bf62a2e42fae46cf1013c994184fd7bf"
+    },
+    "runOptions/limitedRun.py": {
+      "upstream_path": "runOptions/limitedRun.py",
+      "sha256": "3182d861bad89908c2ba9393b293a1e4e74997266984829edf04e59cfdc38358"
+    },
+    "runOptions/phaseRun.py": {
+      "upstream_path": "runOptions/phaseRun.py",
+      "sha256": "451a16af3e2ff7dda93a176230774e6c6598090da062f966f53e6ec5a67ba80b"
+    },
+    "runOptions/plotting.py": {
+      "upstream_path": "runOptions/plotting.py",
+      "sha256": "dbefe3841756af7520eafed39eea580488bf6a34eef02d37152b8ebe8f2b03da"
+    },
+    "runOptions/runFunctions.py": {
+      "upstream_path": "runOptions/runFunctions.py",
+      "sha256": "22a74fb9ec2c145422bc301557e8b56aa0c92055730812d7c6c0152c2c76fec5"
+    },
+    "utility/__init__.py": {
+      "upstream_path": "utility/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "utility/jackknife.py": {
+      "upstream_path": "utility/jackknife.py",
+      "sha256": "8f16ef2024df8fec220495eede237ce7676c0b6a91ee1cc5babbafa98ee0fad9"
+    },
+    "utility/synthetics/__init__.py": {
+      "upstream_path": "utility/synthetics/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "utility/synthetics/hypoinv.py": {
+      "upstream_path": "utility/synthetics/hypoinv.py",
+      "sha256": "10f4e71a33b1f74d7ae4bfdaa7a2b197258818a54c944c8dba477d76fa5bf1b1"
+    },
+    "utility/synthetics/noise.py": {
+      "upstream_path": "utility/synthetics/noise.py",
+      "sha256": "a39efa40a9d815d5e38a96f6aa8e46102649e5e58bcf7b631bfa504125816247"
+    },
+    "utility/synthetics/synthModel.py": {
+      "upstream_path": "utility/synthetics/synthModel.py",
+      "sha256": "531c29417c4564b19980d0aebfba3539ef94bf0441f6856e8968b924a901ba39"
+    },
+    "utility/synthetics/waveforms_frombatch.py": {
+      "upstream_path": "utility/synthetics/waveforms_frombatch.py",
+      "sha256": "56e1fde09627fdcf04c11c68cdfb4aa5e08b824328935a9a44b3cbf14a038c2f"
+    },
+    "utility/universal/__init__.py": {
+      "upstream_path": "utility/universal/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "utility/universal/geodetics.py": {
+      "upstream_path": "utility/universal/geodetics.py",
+      "sha256": "1115ff0fdf0a0cbe8d76abcbcf536b6be3258939c5f398f7f0bbc100d298e767"
+    },
+    "utility/universal/misc.py": {
+      "upstream_path": "utility/universal/misc.py",
+      "sha256": "f6f202fbb8916c0090acdd0d9af961a16c9a2b32f710279e70512119cd37f848"
+    },
+    "utility/universal/raytrace.py": {
+      "upstream_path": "utility/universal/raytrace.py",
+      "sha256": "5e88cd16e7e6c6ae700315c3001b669859d8e77e85a21f53bda57990bcf0d6cf"
+    }
+  }
+}

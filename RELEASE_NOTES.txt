@@ -1,0 +1,38 @@
+2026-12-19 bootstrap initialization update
+- Bootstrap starts from the selected hypoDD relocation.
+- The original differential-time references are retained.
+- Setup fetches pinned relocation components and applies local integration changes.
+
+2026-12-14 interactive workflow update
+- Both interfaces have three data-source choices and a UTC coverage check.
+- The run page defaults to Choose stages and also offers shortcuts for hypoDD and Bootstrap.
+- Input and output versions are summarized by stage. CT and CC inputs are selectable separately.
+- The terminal uses responsive navigation and keeps the active run controls visible.
+- The graphical launcher previews a command using the current settings.
+- Numerical code and the original parameter values are preserved.
+
+2026-12-07 unified release
+- One archive for Linux and macOS; native dependency selection remains automatic.
+- Shared configuration and processing code; platform-specific startup entries included together.
+- All parameter values and numerical engines preserved.
+
+2026-12-07 interface update
+- Relative location settings: ph2dt / CT, waveform CC, then hypoDD. Numerical order unchanged.
+- Bootstrap trial timeout accepts Inf; finite default remains 600 seconds.
+- Stage subsection labels use 00-1 / 03-1.
+- Input/output versions are embedded in Run and logs, in both interfaces.
+- Existing parameter values, configuration keys, data and result folder layout are preserved.
+
+PyQuakeLoc v1.0 — general
+
+Latest shared code: native online setup; existing Python 3.12 reuse; default official sources with optional Tsinghua/custom sources; live single-line progress; terminal resize/view restoration and Ctrl+L; PhaseNet/EQTransformer/OBSTransformer selection; downloaded PhaseNet and OBSTransformer weights; stage versions and existing numerical engine protections.
+
+General configuration template; no mainshock preset activated.
+
+No embedded Python, full offline dependency set, seismic waveforms, old processing outputs or plotting feature. Program version 1.0.0; internal config format identifier pyquakeloc.project.1.2 retained. Native macOS full-workflow verification remains pending.
+
+Path selection: editable text retained; terminal Browse and Qt Choose folder/file cover basic/advanced paths; existing nonempty data folders supported; selection never moves files or creates folders; environment empty-folder protection retained.
+
+Absolute worker fix: use importable process entry points for spawn; initialize the selected 0D/1D model in each child. Actual spawned-worker checks added to complete environment verification. Existing numerical engine files unchanged.
+
+Absolute-location display name: PQL-AbsLoc. Existing configuration identifiers and numerical engines remain unchanged.

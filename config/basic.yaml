@@ -1,0 +1,128 @@
+# PYQUAKELOC 1.0 - BASIC PROJECT SETTINGS
+# Start here. Paths are relative to this YAML file.
+# Advanced tuning: advanced.yaml. Physical model: velocity_model.yaml.
+# The velocity file, solve-depth range and association search cells have
+# different purposes; see docs/velocity_model.md.
+
+format: pyquakeloc.project.1.2
+
+# ----------------------------------------------------------------------------
+# [B1] PROJECT AND OUTPUT
+# ----------------------------------------------------------------------------
+project:
+  name: my_project
+  run_id: null  # optional; versions can share one Run ID
+  output_dir: ../results
+
+# ----------------------------------------------------------------------------
+# [B2] DATA INPUTS
+# ----------------------------------------------------------------------------
+inputs:
+  mode: local
+  waveform_dir: ../data/waveforms
+  station_file: null
+  response_file: null  # empty downloads responses at the magnitude stage
+  response_provider: auto  # inherits download.provider
+  picks_dir: null
+  model_cache_dir: null
+
+# ----------------------------------------------------------------------------
+# [00] DOWNLOAD SOURCE - used when inputs.mode is fdsn
+# These controls appear on the Download page in both interfaces.
+# Service name or FDSN base URL; select the service for your study region.
+download:
+  provider: ''
+  networks: ['*']
+  channels: ['HH?', 'EH?']
+
+# ----------------------------------------------------------------------------
+# [B3] TIME WINDOW AND SEARCH REGION
+# ----------------------------------------------------------------------------
+region:
+  start_time: '2026-01-01T00:00:00Z'
+  end_time: '2026-01-02T00:00:00Z'
+  center:
+    latitude: 0.0
+    longitude: 0.0
+  search_radius_km: 50.0
+  station_radius_km: 150.0
+  # Event solve-depth bounds (km, mean sea level, positive down).
+  # Configure travel-time coverage and velocity-node depths in velocity_model.yaml.
+  depth_range_km:
+  - 0.0
+  - 30.0
+
+# ----------------------------------------------------------------------------
+# [B4] SHARED VELOCITY MODEL
+# ----------------------------------------------------------------------------
+velocity_model:
+  file: velocity_model.yaml  # one shared physical model; edit that file for Vp / Vs
+  station_delays_file: null  # optional station corrections; not velocity nodes
+  station_delay_version: none
+  # Physical values are entered once in velocity_model.yaml.
+  # Each stage selects shared (model.type), 0d, or 1d.
+  stages:
+    associate: shared
+    absolute: shared
+    relocate: shared
+
+# ----------------------------------------------------------------------------
+# [B5] METHOD SELECTION
+# ----------------------------------------------------------------------------
+methods:
+  picker: PhaseNet
+  # auto: PhaseNet/EQTransformer -> stead; OBSTransformer -> obst2024.
+  pretrained: auto
+  association: pyocto
+  relative_solver: lsqr
+  magnitude: local_magnitude
+
+# ----------------------------------------------------------------------------
+# [B6] OPTIONAL STAGE SWITCHES
+# ----------------------------------------------------------------------------
+stages:
+  magnitude: true
+  quality: true
+  relative: true
+  cross_correlation: true
+  bootstrap: true
+
+# [B7] ADVANCED SETTINGS FILE - null uses internal defaults
+advanced: advanced.yaml
+
+# [B8] STAGE VERSIONS - v1 is the default input and output for ordinary stages.
+versions:
+  enabled: true
+  inputs:
+    download: v1
+    pick: v1
+    associate: v1
+    absolute: v1
+    magnitude: v1
+    absolute_uncertainty: v1
+    ct: v1
+    cc: v1
+    relocate: v1
+    bootstrap: v1
+  outputs:
+    download: v1
+    pick: v1
+    associate: v1
+    absolute: v1
+    magnitude: v1
+    absolute_uncertainty: v1
+    ct: v1
+    cc: v1
+    relocate: v1
+    bootstrap: v1
+  notes:
+    download: ''
+    pick: ''
+    associate: ''
+    absolute: ''
+    magnitude: ''
+    absolute_uncertainty: ''
+    ct: ''
+    cc: ''
+    relocate: ''
+    bootstrap: ''

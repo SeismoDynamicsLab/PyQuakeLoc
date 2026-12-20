@@ -1,0 +1,6 @@
+# Preserve release checksums and signed app resources on checkout.
+* -text
+*.whl binary
+*.pdf binary
+*.pt.* binary
+PyQuakeLoc.app/** binary

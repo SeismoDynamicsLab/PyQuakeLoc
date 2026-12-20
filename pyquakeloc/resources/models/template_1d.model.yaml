@@ -1,0 +1,32 @@
+format: pyquakeloc.velocity_model.1d
+version: 1
+
+model:
+  id: replace_me_1d
+
+coordinates:
+  depth_reference: mean_sea_level
+  positive_direction: down
+  depth_unit: km
+  velocity_unit: km/s
+
+# The first node must be 0 km. Depths must increase strictly.
+p_velocity_nodes:
+  - {depth_km: 0.0,  vp_km_s: 5.00, vs_km_s: 2.89}
+  - {depth_km: 5.0,  vp_km_s: 5.80, vs_km_s: 3.35}
+  - {depth_km: 10.0, vp_km_s: 6.10, vs_km_s: 3.53}
+  - {depth_km: 20.0, vp_km_s: 6.50, vs_km_s: 3.76}
+  - {depth_km: 35.0, vp_km_s: 7.00, vs_km_s: 4.05}
+
+s_wave:
+  representation: velocity_nodes
+
+grid:
+  spacing_km: 0.5
+  maximum_horizontal_distance_km: 150.0
+  maximum_depth_km: 40.0
+
+artifact:
+  path: replace_me.pkl
+
+sources: []

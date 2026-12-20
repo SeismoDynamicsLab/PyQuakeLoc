@@ -1,0 +1,14 @@
+PyQuakeLoc 1.0 — macOS graphical launcher
+
+1. Extract the complete package to a writable folder.
+2. Double-click PyQuakeLoc.app.
+3. On first use, choose an existing compatible environment or create a new one.
+   Once verified, the launcher reuses the saved environment.
+4. Keep the application alongside the other package files.
+
+Start-PyQuakeLoc.command is an alternative graphical launcher. The app entry
+point supports Intel and Apple silicon. The installer selects dependencies
+for the local architecture. macOS may prompt for approval on first launch.
+The bundled app is locally signed and has no Apple notarization.
+
+See README_MACOS_GUI.md for launch and environment instructions.

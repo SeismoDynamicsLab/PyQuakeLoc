@@ -1,0 +1,1162 @@
+{
+  "relocDD": {
+    "methodTypes/__init__.py": {
+      "source": "methodTypes/__init__.py",
+      "original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "installed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "edits": []
+    },
+    "methodTypes/doublePair/__init__.py": {
+      "source": "methodTypes/doublePair/__init__.py",
+      "original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "installed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "edits": []
+    },
+    "methodTypes/doublePair/hypoDD_doub.py": {
+      "source": "methodTypes/doublePair/hypoDD_doub.py",
+      "original": "5e6a4c28fbb13ce7e6307c97885d3872c2a1ff44a2dfb3f17f20f3c5ced90ac6",
+      "installed": "5e6a4c28fbb13ce7e6307c97885d3872c2a1ff44a2dfb3f17f20f3c5ced90ac6",
+      "edits": []
+    },
+    "methodTypes/doublePair/ph2dt_doub.py": {
+      "source": "methodTypes/doublePair/ph2dt_doub.py",
+      "original": "76895f63d09cf7434a06abd48bdc4a11b0814f298ae86e1d6b354dfad90348d4",
+      "installed": "6f03bd076af5a27c0ee0b264c79b6df0930273fab3999c5278355c1210f9a703",
+      "edits": [
+        [
+          195,
+          196,
+          ""
+        ],
+        [
+          732,
+          733,
+          ""
+        ],
+        [
+          885,
+          886,
+          ""
+        ]
+      ]
+    },
+    "methodTypes/eventPair/__init__.py": {
+      "source": "methodTypes/eventPair/__init__.py",
+      "original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "installed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "edits": []
+    },
+    "methodTypes/eventPair/hypoDD_ev.py": {
+      "source": "methodTypes/eventPair/hypoDD_ev.py",
+      "original": "9740bcbd8b44cb90bb2122f38df1f39a4384a94da7b66935819a6281c9d768ba",
+      "installed": "9740bcbd8b44cb90bb2122f38df1f39a4384a94da7b66935819a6281c9d768ba",
+      "edits": []
+    },
+    "methodTypes/eventPair/ph2dt_ev.py": {
+      "source": "methodTypes/eventPair/ph2dt_ev.py",
+      "original": "bf22991c75921a45b171060bcefe656171cbeec3bbeae15cceccf42edc9ec2ac",
+      "installed": "d643e7d921eeacef6e1c6f37d537889c3b305764115d9b8dd7b5b192f569f5c1",
+      "edits": [
+        [
+          779,
+          780,
+          ""
+        ],
+        [
+          786,
+          788,
+          ""
+        ]
+      ]
+    },
+    "methodTypes/stationPair/__init__.py": {
+      "source": "methodTypes/stationPair/__init__.py",
+      "original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "installed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "edits": []
+    },
+    "methodTypes/stationPair/hypoDD_stat.py": {
+      "source": "methodTypes/stationPair/hypoDD_stat.py",
+      "original": "810ba60c8619b9abcd1b63c329306293ab9bfaa95e7cbbcf9fdfeaa7fd71faa7",
+      "installed": "766cebc186bd93369ffe8eab67e802c4bc92e0a5b0a7d2e12275fa3bf1b4e6eb",
+      "edits": [
+        [
+          158,
+          159,
+          ""
+        ]
+      ]
+    },
+    "methodTypes/stationPair/ph2dt_stat.py": {
+      "source": "methodTypes/stationPair/ph2dt_stat.py",
+      "original": "a33cd436fc36819a561f28675d06f0f6d261bbc5adf65ea93bdaa4bcc53761df",
+      "installed": "9373331c6e68f2a0e6ae0db34a328a2c4d9c302d86b35cc6d75bfdf65308f288",
+      "edits": [
+        [
+          166,
+          167,
+          ""
+        ],
+        [
+          255,
+          256,
+          ""
+        ],
+        [
+          271,
+          273,
+          ""
+        ],
+        [
+          274,
+          275,
+          ""
+        ],
+        [
+          352,
+          353,
+          ""
+        ],
+        [
+          358,
+          359,
+          ""
+        ],
+        [
+          363,
+          364,
+          ""
+        ],
+        [
+          381,
+          382,
+          ""
+        ],
+        [
+          386,
+          387,
+          ""
+        ],
+        [
+          393,
+          394,
+          ""
+        ],
+        [
+          399,
+          401,
+          ""
+        ],
+        [
+          411,
+          413,
+          ""
+        ],
+        [
+          414,
+          415,
+          ""
+        ],
+        [
+          419,
+          420,
+          ""
+        ],
+        [
+          424,
+          425,
+          ""
+        ],
+        [
+          432,
+          434,
+          ""
+        ],
+        [
+          436,
+          437,
+          ""
+        ],
+        [
+          439,
+          440,
+          ""
+        ],
+        [
+          445,
+          447,
+          ""
+        ],
+        [
+          448,
+          449,
+          ""
+        ],
+        [
+          450,
+          451,
+          ""
+        ],
+        [
+          464,
+          465,
+          ""
+        ],
+        [
+          471,
+          472,
+          ""
+        ],
+        [
+          482,
+          483,
+          ""
+        ],
+        [
+          485,
+          486,
+          ""
+        ],
+        [
+          489,
+          490,
+          ""
+        ],
+        [
+          491,
+          492,
+          ""
+        ],
+        [
+          496,
+          497,
+          ""
+        ],
+        [
+          505,
+          506,
+          ""
+        ],
+        [
+          509,
+          510,
+          ""
+        ],
+        [
+          513,
+          514,
+          ""
+        ],
+        [
+          515,
+          516,
+          ""
+        ],
+        [
+          518,
+          519,
+          ""
+        ],
+        [
+          520,
+          521,
+          ""
+        ],
+        [
+          523,
+          524,
+          ""
+        ],
+        [
+          525,
+          526,
+          ""
+        ],
+        [
+          527,
+          528,
+          ""
+        ],
+        [
+          533,
+          534,
+          ""
+        ],
+        [
+          542,
+          544,
+          ""
+        ],
+        [
+          545,
+          546,
+          ""
+        ],
+        [
+          553,
+          567,
+          ""
+        ],
+        [
+          572,
+          573,
+          ""
+        ],
+        [
+          574,
+          575,
+          ""
+        ],
+        [
+          584,
+          585,
+          ""
+        ],
+        [
+          973,
+          974,
+          ""
+        ]
+      ]
+    },
+    "ph2dt/__init__.py": {
+      "source": "ph2dt/__init__.py",
+      "original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "installed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "edits": []
+    },
+    "ph2dt/ph2dt.py": {
+      "source": "ph2dt/ph2dt.py",
+      "original": "b89de89eee7766a6b8c49c45fd036be0e1e91f0c627c94c5b737c84f2349a101",
+      "installed": "b89de89eee7766a6b8c49c45fd036be0e1e91f0c627c94c5b737c84f2349a101",
+      "edits": []
+    },
+    "ph2dt/ph2dt_files.py": {
+      "source": "ph2dt/ph2dt_files.py",
+      "original": "eb485e2627308ef061efe90dee99e25450df0e6df57dfc90c6448ddadc43b23f",
+      "installed": "b58785831a6fe25de71c88b912524ae1162a246b9de1a7c202376f3afa823712",
+      "edits": [
+        [
+          240,
+          241,
+          ""
+        ],
+        [
+          243,
+          244,
+          ""
+        ],
+        [
+          465,
+          467,
+          ""
+        ],
+        [
+          473,
+          474,
+          ""
+        ],
+        [
+          475,
+          477,
+          ""
+        ]
+      ]
+    },
+    "ph2dt/ph2dt_subfunc.py": {
+      "source": "ph2dt/ph2dt_subfunc.py",
+      "original": "5bb419f6d6d4b7269215446d4cb933d78c1e69ba1f894c67d69d2a262b8963ea",
+      "installed": "1093147a5206793b20f6b697935ea3361d23bb71e85baf4f489125c288fd5706",
+      "edits": [
+        [
+          82,
+          83,
+          ""
+        ],
+        [
+          88,
+          89,
+          ""
+        ],
+        [
+          98,
+          100,
+          ""
+        ],
+        [
+          106,
+          107,
+          ""
+        ],
+        [
+          109,
+          110,
+          ""
+        ],
+        [
+          113,
+          114,
+          ""
+        ],
+        [
+          120,
+          121,
+          ""
+        ],
+        [
+          141,
+          142,
+          ""
+        ],
+        [
+          146,
+          148,
+          ""
+        ],
+        [
+          150,
+          151,
+          ""
+        ],
+        [
+          152,
+          153,
+          ""
+        ]
+      ]
+    },
+    "run.py": {
+      "source": "run.py",
+      "original": "fa93884dca06fb2af204979487f8fd7edc118dc2024ac03208fcd7e84e950c4f",
+      "installed": "2ce22449200aeb2d95e4edda634c5fe660c7beafbe420230638d741290223836",
+      "edits": [
+        [
+          8,
+          11,
+          "from runOptions.runFunctions import run_input\n"
+        ],
+        [
+          17,
+          19,
+          "from hypoDD.config import parse_inp\nfrom hypoDD.hypoDD import run_hypoDD\n"
+        ],
+        [
+          23,
+          24,
+          ""
+        ],
+        [
+          170,
+          171,
+          "    hinputs = parse_inp(hinput)\n"
+        ],
+        [
+          172,
+          185,
+          "    log.write('\\nHypoDD input parsed.\\n')\n"
+        ],
+        [
+          239,
+          240,
+          "                            reloctype=reloctype,fileout=fileout,idata=hinputs.idata,\n"
+        ],
+        [
+          249,
+          250,
+          ""
+        ],
+        [
+          251,
+          252,
+          ""
+        ],
+        [
+          253,
+          254,
+          ""
+        ],
+        [
+          255,
+          256,
+          ""
+        ],
+        [
+          257,
+          258,
+          ""
+        ],
+        [
+          259,
+          260,
+          ""
+        ],
+        [
+          261,
+          263,
+          ""
+        ],
+        [
+          264,
+          266,
+          ""
+        ],
+        [
+          268,
+          269,
+          ""
+        ],
+        [
+          270,
+          271,
+          ""
+        ],
+        [
+          272,
+          273,
+          ""
+        ],
+        [
+          274,
+          276,
+          ""
+        ],
+        [
+          277,
+          279,
+          ""
+        ],
+        [
+          291,
+          293,
+          "            run_hypoDD(hinput)\n"
+        ],
+        [
+          316,
+          317,
+          "        raise RuntimeError('Legacy run.py bootstrap is not supported by the direct hypoDD package; '\n                           'use pyquakeloc bootstrap stage')\n"
+        ],
+        [
+          326,
+          327,
+          ""
+        ],
+        [
+          334,
+          335,
+          ""
+        ],
+        [
+          340,
+          341,
+          ""
+        ],
+        [
+          345,
+          346,
+          ""
+        ],
+        [
+          408,
+          409,
+          ""
+        ],
+        [
+          415,
+          416,
+          ""
+        ],
+        [
+          421,
+          422,
+          ""
+        ],
+        [
+          425,
+          426,
+          ""
+        ],
+        [
+          435,
+          436,
+          ""
+        ],
+        [
+          444,
+          445,
+          ""
+        ]
+      ]
+    },
+    "runOptions/__init__.py": {
+      "source": "runOptions/__init__.py",
+      "original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "installed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "edits": []
+    },
+    "runOptions/bootstrap.py": {
+      "source": "runOptions/bootstrap.py",
+      "original": "791c859d2a2fa7d44b0095f9dde0641f7ed3d10336c6f30ad65186b1415cc602",
+      "installed": "84e042ef42511a7e6e421423042165cd257e7c72fe6dac7494fab36f1e348d7c",
+      "edits": [
+        [
+          110,
+          112,
+          ""
+        ],
+        [
+          120,
+          121,
+          ""
+        ],
+        [
+          122,
+          124,
+          ""
+        ],
+        [
+          134,
+          136,
+          ""
+        ],
+        [
+          146,
+          148,
+          ""
+        ],
+        [
+          154,
+          163,
+          ""
+        ],
+        [
+          165,
+          175,
+          ""
+        ],
+        [
+          189,
+          190,
+          ""
+        ],
+        [
+          191,
+          192,
+          ""
+        ],
+        [
+          280,
+          281,
+          ""
+        ],
+        [
+          287,
+          289,
+          ""
+        ],
+        [
+          297,
+          298,
+          ""
+        ],
+        [
+          323,
+          324,
+          ""
+        ],
+        [
+          325,
+          328,
+          ""
+        ],
+        [
+          348,
+          351,
+          ""
+        ]
+      ]
+    },
+    "runOptions/bootstrap_mpi.py": {
+      "source": "runOptions/bootstrap_mpi.py",
+      "original": "272366f9bb2db0451489f6fb21f899a8bf62a2e42fae46cf1013c994184fd7bf",
+      "installed": "272366f9bb2db0451489f6fb21f899a8bf62a2e42fae46cf1013c994184fd7bf",
+      "edits": []
+    },
+    "runOptions/limitedRun.py": {
+      "source": "runOptions/limitedRun.py",
+      "original": "3182d861bad89908c2ba9393b293a1e4e74997266984829edf04e59cfdc38358",
+      "installed": "3182d861bad89908c2ba9393b293a1e4e74997266984829edf04e59cfdc38358",
+      "edits": []
+    },
+    "runOptions/phaseRun.py": {
+      "source": "runOptions/phaseRun.py",
+      "original": "451a16af3e2ff7dda93a176230774e6c6598090da062f966f53e6ec5a67ba80b",
+      "installed": "451a16af3e2ff7dda93a176230774e6c6598090da062f966f53e6ec5a67ba80b",
+      "edits": []
+    },
+    "runOptions/plotting.py": {
+      "source": "runOptions/plotting.py",
+      "original": "dbefe3841756af7520eafed39eea580488bf6a34eef02d37152b8ebe8f2b03da",
+      "installed": "f7988e483a2d8b39f4272a8b2d3dd6341036e0cee8f51da29c61b1e69d47ecdd",
+      "edits": [
+        [
+          414,
+          416,
+          ""
+        ],
+        [
+          419,
+          421,
+          ""
+        ],
+        [
+          424,
+          425,
+          ""
+        ],
+        [
+          430,
+          431,
+          ""
+        ],
+        [
+          433,
+          434,
+          ""
+        ],
+        [
+          441,
+          443,
+          ""
+        ],
+        [
+          446,
+          447,
+          ""
+        ],
+        [
+          449,
+          450,
+          ""
+        ],
+        [
+          454,
+          456,
+          ""
+        ],
+        [
+          459,
+          460,
+          ""
+        ],
+        [
+          461,
+          462,
+          ""
+        ],
+        [
+          465,
+          467,
+          ""
+        ],
+        [
+          470,
+          471,
+          ""
+        ],
+        [
+          472,
+          473,
+          ""
+        ],
+        [
+          477,
+          478,
+          ""
+        ]
+      ]
+    },
+    "runOptions/runFunctions.py": {
+      "source": "runOptions/runFunctions.py",
+      "original": "22a74fb9ec2c145422bc301557e8b56aa0c92055730812d7c6c0152c2c76fec5",
+      "installed": "380908a31e9c14ea57d5b32929c253292f0e722b53f2db011195346d384cc068",
+      "edits": [
+        [
+          141,
+          142,
+          ""
+        ],
+        [
+          180,
+          181,
+          ""
+        ],
+        [
+          332,
+          333,
+          ""
+        ],
+        [
+          373,
+          375,
+          ""
+        ],
+        [
+          384,
+          392,
+          ""
+        ],
+        [
+          393,
+          394,
+          ""
+        ]
+      ]
+    },
+    "utility/__init__.py": {
+      "source": "utility/__init__.py",
+      "original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "installed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "edits": []
+    },
+    "utility/jackknife.py": {
+      "source": "utility/jackknife.py",
+      "original": "8f16ef2024df8fec220495eede237ce7676c0b6a91ee1cc5babbafa98ee0fad9",
+      "installed": "8f16ef2024df8fec220495eede237ce7676c0b6a91ee1cc5babbafa98ee0fad9",
+      "edits": []
+    },
+    "utility/synthetics/__init__.py": {
+      "source": "utility/synthetics/__init__.py",
+      "original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "installed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "edits": []
+    },
+    "utility/synthetics/hypoinv.py": {
+      "source": "utility/synthetics/hypoinv.py",
+      "original": "10f4e71a33b1f74d7ae4bfdaa7a2b197258818a54c944c8dba477d76fa5bf1b1",
+      "installed": "10f4e71a33b1f74d7ae4bfdaa7a2b197258818a54c944c8dba477d76fa5bf1b1",
+      "edits": []
+    },
+    "utility/synthetics/noise.py": {
+      "source": "utility/synthetics/noise.py",
+      "original": "a39efa40a9d815d5e38a96f6aa8e46102649e5e58bcf7b631bfa504125816247",
+      "installed": "a39efa40a9d815d5e38a96f6aa8e46102649e5e58bcf7b631bfa504125816247",
+      "edits": []
+    },
+    "utility/synthetics/synthModel.py": {
+      "source": "utility/synthetics/synthModel.py",
+      "original": "531c29417c4564b19980d0aebfba3539ef94bf0441f6856e8968b924a901ba39",
+      "installed": "91ef4a2debb5dc6807601e8212bf174a0147cd1ffb1e6b6293f4b062aec7bf8b",
+      "edits": [
+        [
+          300,
+          301,
+          ""
+        ],
+        [
+          320,
+          321,
+          ""
+        ],
+        [
+          325,
+          326,
+          ""
+        ],
+        [
+          329,
+          330,
+          ""
+        ],
+        [
+          334,
+          335,
+          ""
+        ],
+        [
+          342,
+          343,
+          ""
+        ],
+        [
+          351,
+          352,
+          ""
+        ],
+        [
+          392,
+          393,
+          ""
+        ],
+        [
+          394,
+          395,
+          ""
+        ],
+        [
+          409,
+          410,
+          ""
+        ],
+        [
+          585,
+          586,
+          ""
+        ],
+        [
+          593,
+          594,
+          ""
+        ],
+        [
+          596,
+          597,
+          ""
+        ],
+        [
+          604,
+          605,
+          ""
+        ],
+        [
+          617,
+          621,
+          ""
+        ]
+      ]
+    },
+    "utility/synthetics/waveforms_frombatch.py": {
+      "source": "utility/synthetics/waveforms_frombatch.py",
+      "original": "56e1fde09627fdcf04c11c68cdfb4aa5e08b824328935a9a44b3cbf14a038c2f",
+      "installed": "56e1fde09627fdcf04c11c68cdfb4aa5e08b824328935a9a44b3cbf14a038c2f",
+      "edits": []
+    },
+    "utility/universal/__init__.py": {
+      "source": "utility/universal/__init__.py",
+      "original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "installed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "edits": []
+    },
+    "utility/universal/geodetics.py": {
+      "source": "utility/universal/geodetics.py",
+      "original": "1115ff0fdf0a0cbe8d76abcbcf536b6be3258939c5f398f7f0bbc100d298e767",
+      "installed": "1115ff0fdf0a0cbe8d76abcbcf536b6be3258939c5f398f7f0bbc100d298e767",
+      "edits": []
+    },
+    "utility/universal/misc.py": {
+      "source": "utility/universal/misc.py",
+      "original": "f6f202fbb8916c0090acdd0d9af961a16c9a2b32f710279e70512119cd37f848",
+      "installed": "f6f202fbb8916c0090acdd0d9af961a16c9a2b32f710279e70512119cd37f848",
+      "edits": []
+    },
+    "utility/universal/raytrace.py": {
+      "source": "utility/universal/raytrace.py",
+      "original": "5e88cd16e7e6c6ae700315c3001b669859d8e77e85a21f53bda57990bcf0d6cf",
+      "installed": "5e88cd16e7e6c6ae700315c3001b669859d8e77e85a21f53bda57990bcf0d6cf",
+      "edits": []
+    }
+  },
+  "hypodd": {
+    "hypoDD/__init__.py": {
+      "source": "hypodd/__init__.py",
+      "original": "d93395eadf76449c4dddbd5548cbdfc13f7ad96a802adb0fcddc57ed851927eb",
+      "installed": "d93395eadf76449c4dddbd5548cbdfc13f7ad96a802adb0fcddc57ed851927eb",
+      "edits": []
+    },
+    "hypoDD/config.py": {
+      "source": "hypodd/config.py",
+      "original": "aa60eac53e3a114db5bc18ec4a397b06d38ddab103ce11b64ba9aa524b89e7c8",
+      "installed": "aa60eac53e3a114db5bc18ec4a397b06d38ddab103ce11b64ba9aa524b89e7c8",
+      "edits": []
+    },
+    "hypoDD/hypoDD.py": {
+      "source": "hypodd/hypoDD.py",
+      "original": "d3a2dab9d2fae367e12751a6078fb8c8c2490fe8152fedf6b245b0e2dbafc72d",
+      "installed": "9588020adcdc9bec3cd253908d463a43c0b17fa8c19d168223038d2808e64773",
+      "edits": [
+        [
+          335,
+          335,
+          "    f_res = open(cfg.fn_res, \"w\") if len(cfg.fn_res) > 1 else None\n"
+        ],
+        [
+          402,
+          403,
+          ""
+        ],
+        [
+          412,
+          413,
+          ""
+        ],
+        [
+          649,
+          649,
+          "                    event_metadata=(ev_date, ev_time, ev_mag, ev_fix, ev_lat, ev_lon,\n                                    ev_dep, ev_herr, ev_zerr, ev_res),\n                    initial_sources=(src_x0, src_y0, src_z0, src_t0),\n"
+        ],
+        [
+          998,
+          1014,
+          "        if f_res is not None:\n            for j in range(ndt):\n                sta_name = sta_lab[dt_ista[j]]\n                line = (\n                    f\"{sta_name:7s} \"\n                    f\"{float(dt_dt[j]):12.7f} \"\n                    f\"{int(dt_c1[j]):9d} \"\n                    f\"{int(dt_c2[j]):9d} \"\n                    f\"{int(dt_idx[j]):1d} \"\n                    f\"{float(dt_qual[j]):9.4f} \"\n                    f\"{float(dt_res[j]) * 1000:12.6f} \"\n                    f\"{float(dt_wt[j]):11.6f} \"\n                    f\"{float(dt_offs[j]):8.1f}\\n\"\n                )\n                f_res.write(line)\n"
+        ],
+        [
+          1105,
+          1105,
+          "    if f_res is not None:\n        f_res.close()\n"
+        ]
+      ]
+    },
+    "hypoDD/core/__init__.py": {
+      "source": "hypodd/core/__init__.py",
+      "original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "installed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "edits": []
+    },
+    "hypoDD/core/cluster.py": {
+      "source": "hypodd/core/cluster.py",
+      "original": "1ec1d7dfa1af48b4e5f726f01e6c2ad4041d6e294ae0d47a94af60c99cabac18",
+      "installed": "1ec1d7dfa1af48b4e5f726f01e6c2ad4041d6e294ae0d47a94af60c99cabac18",
+      "edits": []
+    },
+    "hypoDD/core/datatypes.py": {
+      "source": "hypodd/core/datatypes.py",
+      "original": "6a999aa4a7b6bcf1275849fad7775ab26745142f1a6e8ef8dd2ecedc3bcb06c6",
+      "installed": "6a999aa4a7b6bcf1275849fad7775ab26745142f1a6e8ef8dd2ecedc3bcb06c6",
+      "edits": []
+    },
+    "hypoDD/core/dtres.py": {
+      "source": "hypodd/core/dtres.py",
+      "original": "4d9db7d31519f802aeea6677ffed66d323197b349d4b3ae1090f1df2e22ef11a",
+      "installed": "4d9db7d31519f802aeea6677ffed66d323197b349d4b3ae1090f1df2e22ef11a",
+      "edits": []
+    },
+    "hypoDD/core/partials.py": {
+      "source": "hypodd/core/partials.py",
+      "original": "3f7ece24bd06e5c1219cea53030ad3fcabe58ccf8ab722362e40a89ff4100ff7",
+      "installed": "3f7ece24bd06e5c1219cea53030ad3fcabe58ccf8ab722362e40a89ff4100ff7",
+      "edits": []
+    },
+    "hypoDD/core/skip.py": {
+      "source": "hypodd/core/skip.py",
+      "original": "ad79dd1dbbb4ce4f210abcf662e663f9c18e1318dbd1ff37f7d01f08e74bd45b",
+      "installed": "fb78c19b4ae1d5c2c346c98290817e9d6af29625253d6c9fabd2ded34d3e0377",
+      "edits": [
+        [
+          9,
+          10,
+          "                  tmp_ttp, tmp_tts, tmp_xp, tmp_yp, tmp_zp, tmp_xs, tmp_ys, tmp_zs,\n                  *, event_metadata=(), initial_sources=()):\n"
+        ],
+        [
+          38,
+          39,
+          "        for arr in (ev_cusp, *event_metadata):\n"
+        ],
+        [
+          44,
+          45,
+          "            for arr in (src_cusp, src_lat, src_lon, src_dep, src_x, src_y, src_z,\n                        src_t, *initial_sources):\n"
+        ]
+      ]
+    },
+    "hypoDD/core/weighting.py": {
+      "source": "hypodd/core/weighting.py",
+      "original": "aef592679278aa37ce61b5df552797cb5b8fd691d4d5cec53cbd452b6ce873e8",
+      "installed": "aef592679278aa37ce61b5df552797cb5b8fd691d4d5cec53cbd452b6ce873e8",
+      "edits": []
+    },
+    "hypoDD/geodesy/__init__.py": {
+      "source": "hypodd/geodesy/__init__.py",
+      "original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "installed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "edits": []
+    },
+    "hypoDD/geodesy/coordinates.py": {
+      "source": "hypodd/geodesy/coordinates.py",
+      "original": "cc549ded42b365be66fe02c607302fcce61f9ba7d5f1105e7fbf52e8cbb4b2e7",
+      "installed": "cc549ded42b365be66fe02c607302fcce61f9ba7d5f1105e7fbf52e8cbb4b2e7",
+      "edits": []
+    },
+    "hypoDD/geodesy/delaz_vec.py": {
+      "source": "hypodd/geodesy/delaz_vec.py",
+      "original": "e7925a47027483eca36b9bd12caee7a10aad3f9eea9da51fdb45747a2cd0eb18",
+      "installed": "e7925a47027483eca36b9bd12caee7a10aad3f9eea9da51fdb45747a2cd0eb18",
+      "edits": []
+    },
+    "hypoDD/io/__init__.py": {
+      "source": "hypodd/io/__init__.py",
+      "original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "installed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "edits": []
+    },
+    "hypoDD/io/readers.py": {
+      "source": "hypodd/io/readers.py",
+      "original": "94763d9014a1b63a3b2aa34606a10caf1997b6cd7e349e9470abace2a46b0e30",
+      "installed": "94763d9014a1b63a3b2aa34606a10caf1997b6cd7e349e9470abace2a46b0e30",
+      "edits": []
+    },
+    "hypoDD/io/writers.py": {
+      "source": "hypodd/io/writers.py",
+      "original": "31ec30a06792f1727cc2337e5acfe40a5d0ddec78acb558a4d39d725a840dcde",
+      "installed": "31ec30a06792f1727cc2337e5acfe40a5d0ddec78acb558a4d39d725a840dcde",
+      "edits": []
+    },
+    "hypoDD/models/__init__.py": {
+      "source": "hypodd/models/__init__.py",
+      "original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "installed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "edits": []
+    },
+    "hypoDD/models/velocity.py": {
+      "source": "hypodd/models/velocity.py",
+      "original": "09b7ebbd5a9dabe91a5e1c304367dd2e8f1d32bc657d4a6e684d25a00c02643e",
+      "installed": "09b7ebbd5a9dabe91a5e1c304367dd2e8f1d32bc657d4a6e684d25a00c02643e",
+      "edits": []
+    },
+    "hypoDD/models/velocity_numba.py": {
+      "source": "hypodd/models/velocity_numba.py",
+      "original": "8ca1b15fb2ee2842821a9f7600d3ce2060903285f96924ca593d395e9c509078",
+      "installed": "8ca1b15fb2ee2842821a9f7600d3ce2060903285f96924ca593d395e9c509078",
+      "edits": []
+    },
+    "hypoDD/models/velocity_sr.py": {
+      "source": "hypodd/models/velocity_sr.py",
+      "original": "32e4402ef3457d40dc06967c3f12725c1488ffb637273cb40a4426d466fb988f",
+      "installed": "32e4402ef3457d40dc06967c3f12725c1488ffb637273cb40a4426d466fb988f",
+      "edits": []
+    },
+    "hypoDD/solvers/__init__.py": {
+      "source": "hypodd/solvers/__init__.py",
+      "original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "installed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "edits": []
+    },
+    "hypoDD/solvers/lsqr.py": {
+      "source": "hypodd/solvers/lsqr.py",
+      "original": "08db6d80162e517ae890a8dab2297cb37a19049f91b6fefa1afa54cff10ee1cb",
+      "installed": "e2cca1eac0be063c87d0bd2c9c3e3cc634da30afb45295d9d541ffb8f874d539",
+      "edits": [
+        [
+          253,
+          253,
+          "    # Retain damping when the rays barely constrain depth. The origin-time\n    # column supplies the observation-weight norm for the same event.\n    min_depth_sensitivity_s_per_km = 0.01\n    time_data = G[:ndt, 3::4]\n    time_data_norm = np.sqrt(np.asarray(time_data.power(2).sum(axis=0)).ravel() / ndt)\n    depth_floor = min_depth_sensitivity_s_per_km * time_data_norm\n    weak_depth = (norm[2::4] > 0) & (norm[2::4] < depth_floor)\n    if np.any(weak_depth):\n        import logging\n        logging.getLogger(\"hypoDD\").debug(\n            \"  LSQR: retained depth damping for event IDs %s\",\n            \", \".join(map(str, ev_cusp[:nev][weak_depth])),\n        )\n    np.maximum(norm[2::4], depth_floor, out=norm[2::4])\n"
+        ],
+        [
+          301,
+          301,
+          "    # Bound the locally linearized step before evaluating its residuals.\n    # Scale all four source adjustments together to retain their direction.\n    max_depth_step_m = 5000.0\n    steps = x.reshape(nev, 4)\n    depth_step_m = np.abs(steps[:, 2])\n    for i in np.flatnonzero(depth_step_m > max_depth_step_m):\n        _log.warning(\"LSQR iteration %d event %d: limited depth step %.3f km\",\n                     iter_num, ev_cusp[i], -steps[i, 2] / 1000.0)\n    steps *= (max_depth_step_m / np.maximum(depth_step_m, max_depth_step_m))[:, None]\n"
+        ]
+      ]
+    },
+    "hypoDD/solvers/stats.py": {
+      "source": "hypodd/solvers/stats.py",
+      "original": "92b2d067f28ec01a6cc619f0d5b67c0cb1ee1988072a922e8566f50a3cc8c419",
+      "installed": "92b2d067f28ec01a6cc619f0d5b67c0cb1ee1988072a922e8566f50a3cc8c419",
+      "edits": []
+    },
+    "hypoDD/solvers/svd.py": {
+      "source": "hypodd/solvers/svd.py",
+      "original": "411d077194002c0d29527e671e2197c753e0d309adadb1044ccfeaa957e8ebb8",
+      "installed": "411d077194002c0d29527e671e2197c753e0d309adadb1044ccfeaa957e8ebb8",
+      "edits": []
+    }
+  }
+}

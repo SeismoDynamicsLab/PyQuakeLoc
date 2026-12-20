@@ -1,0 +1,414 @@
+# PYQUAKELOC 1.0 - ADVANCED STAGE SETTINGS
+# ============================================================================
+# EDITING MAP
+#   basic.yaml          data, region, method selection, stage switches, paths
+#   advanced.yaml       detailed tuning, grouped below by stage and function
+#   velocity_model.yaml shared depth/velocity definition and travel-time grid
+#
+# STAGE MAP / RESULT FOLDERS
+#   00 download     -> data/waveforms/       (optional)
+#   01 picking     -> results/01_pick/
+#   02 association -> results/02_associate/  (PyOcto OR GaMMA)
+#   03 absolute    -> results/03_absolute/
+#   04 magnitude   -> results/04_magnitude/
+#   03.Q quality   -> results/03_absolute/quality/
+#   05 relative    -> results/05_relocate/   (CC + ph2dt + hypoDD)
+#   06 bootstrap   -> results/06_bootstrap/
+#
+# All existing parameters and values are retained. Paths and stage switches
+# belong to basic.yaml; do not duplicate them here. Units appear in key names
+# or inline comments. null / [] / negative native thresholds are parameter-
+# specific; their meanings are explained at the corresponding group.
+# Output paths shown above assume the default project.output_dir.
+# Full reference: docs/parameters.md. Model reference: docs/velocity_model.md.
+
+# ============================================================================
+# [00] DOWNLOAD / OPTIONAL DATA PREPARATION
+# Output: data/waveforms/YYYYMMDD/
+# Setup:  Enable with inputs.mode: fdsn in basic.yaml; local mode skips download.
+# ============================================================================
+download:
+  # --- [00-1] Format and coverage ---
+  waveform_format: SAC
+  location_codes: ['*', '']
+  chunk_days: 1
+  restrictions:
+    minimum_length: 0.9
+    reject_channels_with_gaps: false
+
+  # --- [00-2] Execution and retries ---
+  # Enable only to verify and reuse a previous complete download.
+  reuse_existing: false
+  workers: 8
+  retries: 2
+  minimum_station_success_fraction: 0.8
+
+# ============================================================================
+# [01] PHASE PICKING
+# Output: results/01_pick/YYYYMMDD/
+# Setup:  Picker and pretrained weights: methods.* in basic.yaml; picks_dir reuses existing picks.
+# ============================================================================
+pick:
+  # --- [01-1] Input and preprocessing ---
+  format: sac
+  sac_glob: '*.[HE]H?.sac'
+  highpass_filter_hz: 1.0  # Hz
+
+  # --- [01-2] Phase acceptance ---
+  minimum_p_probability: 0.5
+  minimum_s_probability: 0.5
+  save_amplitude: true
+
+  # --- [01-3] Execution ---
+  batch_size: 20
+  seisbench:
+    # --- [01-4] Model input ---
+    chunk_hours: 6.0
+    overlap_seconds: 60.0
+    output_sampling_rate_hz: 100.0
+    strict: false
+    flexible_horizontal_components: true
+    apply_highpass_filter: false
+    detection_threshold: null  # null: use the model default
+
+    # --- [01-5] Execution ---
+    device: auto  # auto, cpu or a supported accelerator
+    batch_size: 64
+    event_loop_heartbeat_s: 0.05
+
+# ============================================================================
+# [02] PHASE ASSOCIATION
+# Output: results/02_associate/
+# Setup:  Choose methods.association in basic.yaml. Only the selected engine executes.
+# ============================================================================
+associate:
+  # --- [02-1] Station selection and duplicate picks ---
+  station_bands: [HH, EH]
+  deduplicate_physical_station_picks: true
+  duplicate_pick_tolerance_s: 0.3  # seconds
+
+  # --- [02-2] Association engines ---
+
+  # [02-P] PYOCTO - ACTIVE ONLY WHEN methods.association: pyocto
+  pyocto:
+    # --- [02-3] Model and receiver elevation ---
+
+    # --- [02-4] Phase and station support ---
+    minimum_pick_score: 0.5
+    minimum_picks: 8
+    minimum_p_picks: 3
+    minimum_s_picks: 2
+    minimum_stations: 3
+    minimum_p_and_s_stations: 0
+    minimum_pick_fraction: 0.15
+
+    # --- [02-5] Spatial and temporal matching ---
+    association_cutoff_distance_km: 100.0
+    location_cutoff_distance_km: 100.0
+    time_before_s: 60.0
+    time_slicing_s: 300.0
+    travel_time_tolerance_s: 1.0
+    pick_match_tolerance_s: 1.0
+    minimum_interevent_time_s: 3.0
+    maximum_pick_overlap: 4
+    edt_pick_std_s: 0.8
+
+    # --- [02-6] Search refinement and execution ---
+    minimum_node_size_km: 5.0  # association search cell; NOT the travel-time grid
+    minimum_location_node_size_km: 0.8  # final location search cell; NOT model-grid spacing
+    location_split_depth: 12
+    location_split_return: 8
+    refinement_iterations: 8
+    threads: 8
+
+  # [02-G] GAMMA - ACTIVE ONLY WHEN methods.association: gamma
+  gamma:
+    # --- [02-7] Model and observations ---
+    method: BGMM
+    use_amplitude: false
+
+    # --- [02-8] Phase and station support ---
+    minimum_pick_score: 0.5
+    minimum_picks: 6
+    minimum_p_picks: 3
+    minimum_s_picks: 2
+    minimum_stations: 4
+    min_station_support: 0.3
+
+    # --- [02-9] Clustering and fit ---
+    use_dbscan: true
+    dbscan_eps_s: 6.0
+    dbscan_min_samples: 3
+    oversample_factor: 8
+    initial_points: [1, 1, 1]
+    max_sigma_time_s: 1.0
+    max_sigma_amplitude: 1.0
+    covariance_prior: [5.0, 2.0]
+
+    # --- [02-10] Output cleanup and execution ---
+    output_deduplication:
+      enabled: true
+      tolerance_s: 0.3  # seconds; full-group time span
+      conflict_policy: best_residual  # best_residual or reject_group
+      refit: true
+    ncpu: 8
+
+# ============================================================================
+# [03] ABSOLUTE LOCATION
+# Output: results/03_absolute/
+# Setup:  Shared model: velocity_model.file in basic.yaml. Engine: hypoinverse_style.
+# ============================================================================
+absolute:
+  # --- [03-1] Engine and solution selection ---
+  engine: hypoinverse_style  # sole absolute-location engine
+  primary_solution: joint
+  hypoinverse:
+    # --- [03-2] Model and numerical control ---
+    eigenvalue_cutoff: 0.012
+    damping: 0.9
+    reading_error_s: 0.15
+    error_coefficient: 1.0
+
+    # --- [03-3] Distance weighting ---
+    distance_start: 4
+    distance_cutoff_km: 50.0
+    distance_near_factor: 1.0
+    distance_far_factor: 3.0
+
+    # --- [03-4] Residual weighting ---
+    residual_start: 4
+    rms_floor_s: 0.16
+    residual_near_factor: 1.5
+    residual_far_factor: 3.0
+
+  # --- [03-5] Model inheritance ---
+  station_delays:
+    minimum_events: 0
+    maximum_mad_s: null  # null: no MAD cutoff
+
+  # --- [03-6] Observation weights ---
+  sigma_p_s: 0.1  # seconds
+  sigma_s_s: 0.25  # seconds
+  s_downweight_factor: 1.5
+  # --- [03-7] Search and solver ---
+  trial_depths_km: []  # no explicit manual depth list; adaptive multistart remains configured below
+  horizontal_offsets_km: [0.0]
+  multistart:
+    mode: adaptive
+    depth_quantiles: [0.1, 0.3, 0.5, 0.7, 0.9]
+    horizontal_d2_factors: [0.15]
+    maximum_horizontal_offset_km: 3.0
+    trigger_gap_deg: 120.0
+    trigger_condition: 1000.0
+    trigger_shift_km: 3.0
+    trigger_rms_s: 0.3
+  max_iterations: 20
+  # --- [03-8] Uncertainty and execution ---
+  uncertainty:
+    station_jackknife: auto
+    jackknife_minimum_stations: 8
+    jackknife_maximum_runs: 12
+    velocity_scale_factors: [0.97, 1.03]
+    velocity_trigger_horizontal_km: 1.0
+    velocity_trigger_depth_km: 3.0
+  workers: 4
+
+# ============================================================================
+# [04] MAGNITUDE ESTIMATION
+# Output: results/04_magnitude/
+# Setup:  Method, response file and stage switch: basic.yaml.
+# ============================================================================
+magnitude:
+  # --- [04-1] Input and execution ---
+  waveform_layout: daily_sac
+  relocated_only: false
+  workers: 2
+
+  # --- [04-2] Instrument response and Wood-Anderson ---
+  remove_instrument_response: true
+  response_output: VEL
+  response_water_level: 60.0
+  response_prefilter_hz: [0.05, 0.1, 10.0, 15.0]
+  response_minimum_station_coverage: 0.8
+  simulate_wood_anderson: true
+  wood_anderson_gain: 2080
+
+  # --- [04-3] Components and amplitude ---
+  horizontal_component_pairs: [[E, N], ['2', '1']]
+  horizontal_amplitude_method: mean
+
+  # --- [04-4] Signal and noise windows ---
+  signal_start_before_s: 0.5
+  signal_window_s: 3.0
+  noise_gap_s: 0.5
+  noise_window_s: 3.0
+
+  # --- [04-5] Station selection and magnitude calibration ---
+  minimum_snr: 3.0
+  minimum_distance_km: 1.0
+  maximum_distance_km: 150.0
+  minimum_stations: 2
+  station_outlier_mad_multiplier: 3.5
+  attenuation_relation: bakun_joyner_1984
+
+  # --- [04-6] Phase fallback ---
+  allow_p_pick_fallback: true
+  fallback_vp_km_s: 6.0
+  fallback_vs_km_s: 3.5
+
+  # --- [04-7] Duration-magnitude settings ---
+  md:
+    # --- [04-8] Regional calibration and preprocessing ---
+    coefficients: null  # regional calibration for duration magnitude
+    channels: [EHZ, HHZ]
+    filter_hz: [1.0, 10.0]
+    filter_padding_s: 15.0
+
+    # --- [04-9] Coda termination and noise ---
+    termination_mode: noise_relative
+    noise_multiplier: 3.0
+    fixed_rms_velocity_m_s: null  # used with fixed-threshold termination
+    noise_window_s: 20.0
+    noise_gap_s: 5.0
+    rms_window_s: 1.0
+    hold_s: 5.0
+
+    # --- [04-10] Duration and quality limits ---
+    minimum_duration_s: 10.0
+    maximum_duration_s: 300.0
+    after_s_s: 5.0
+    overlap_guard_s: 2.0
+    minimum_snr: 5.0
+
+# ============================================================================
+# [03.Q] ABSOLUTE-LOCATION QUALITY
+# Output: results/03_absolute/quality/
+# Setup:  Runs after magnitude in the current pipeline; does not define another velocity model.
+# ============================================================================
+absolute_uncertainty:
+  # --- [03-Q-1] Uncertainty scale and quality grades ---
+  jackknife_sigma_multiplier: 1.95996398454
+  quality_grades:  # three ordered grade thresholds per metric
+    rms_s: [0.15, 0.3, 0.5]
+    horizontal_km: [1.0, 2.5, 5.0]
+    depth_km: [2.0, 5.0, 10.0]
+    gap_deg: [120.0, 180.0, 270.0]
+    minimum_observations: [12, 8, 4]
+
+# ============================================================================
+# [05] CROSS-CORRELATION AND RELATIVE LOCATION
+# Output: results/05_relocate/
+# Order:  ph2dt -> CT; cross-correlation -> CC; hypoDD -> relative locations.
+# Setup:  CT/CC inputs, native controls and solver results share this directory.
+# ============================================================================
+relocate:
+  # --- [05-0] Method and memory budget ---
+  method: hypodd
+  recover_origin_times: false  # legacy option; current writer already exports corrected origin times
+  maximum_pairing_allocation_gb: 8.0  # GiB; ph2dt arrays plus runtime allowance
+
+  # --- [05-2] Cross-correlation settings ---
+
+  # [05-CC] WAVEFORM CROSS-CORRELATION
+  # Uses stages.cross_correlation in basic.yaml; CT is prepared separately.
+  cross_correlation:
+    # --- [05-2-1] Method and channels ---
+    corr_method: sliding_window
+    p_channels: [HHZ, EHZ]
+    s_channels: [HHN, HHE, EHN, EHE]
+
+    # --- [05-2-2] Filtering and resampling ---
+    do_filter: true
+    bandpass: [1.0, 10.0, 4, true]  # [low_Hz, high_Hz, order, zero_phase]
+    do_resample: true
+    resample_fs: 100.0  # Hz
+
+    # --- [05-2-3] Phase windows: pre / post / search, seconds ---
+    p_window_s: {pre: 0.1, post: 0.6, search: 0.3}
+    s_window_s: {pre: 0.2, post: 1.0, search: 0.4}
+
+    # --- [05-2-4] Correlation peaks and phase corrections ---
+    threshold: 0.75  # minimum raw correlation coefficient, not the stored DD weight
+    p_threshold: null  # null: use threshold
+    s_threshold: null  # null: use threshold
+    max_correction_s: {p: 0.3, s: 0.4}
+    peak_edge_margin_s: 0.05
+    peak_exclusion_s: 0.12
+    minimum_peak_margin: 0.05
+
+    # --- [05-2-5] Signal-to-noise screening ---
+    snr_enabled: true
+    snr_threshold: 3.0
+    snr_noise_window_s: [-1.5, -0.5]
+    snr_signal_window_s:
+      P: [0.0, 0.6]
+      S: [0.0, 1.0]
+
+    # --- [05-2-6] Event-pair support ---
+    minimum_observations_per_pair: 4
+    minimum_stations_per_pair: 3
+    minimum_p_observations_per_pair: 0
+    minimum_s_observations_per_pair: 0
+    maximum_pair_lag_mad_s: 0.15
+    maximum_magnitude_difference: 1.5
+    require_pair_magnitudes: false
+
+    # --- [05-2-7] CPU, GPU and waveform cache ---
+    io_batch: 4000
+    day_cache_mb: 512  # MiB
+    use_gpu: false
+    gpu_device: 0
+    gpu_batch: 4096
+
+  # --- Native parameter blocks for steps 05-1 and 05-3 ---
+
+  # [05-DD] NATIVE ph2dt / hypoDD - KEEP THE COLUMN ORDER
+  # ph2dt: catalog differential-time pairing; hypoDD: relocation controls.
+  # ISOLV: 1=SVD, 2=LSQR. IDAT: 1=CC, 2=CT, 3=CC+CT.
+  # Native controls are explicit overrides; keep basic method choices consistent.
+  hypodd:
+    # --- [05-1] Event pairs and catalog differential times ---
+    ph2dt: |
+      * MINWGHT MAXDIST MAXSEP MAXNGH MINLNK MINOBS MAXOBS
+              0     200     10     30      8      8     50
+    # --- [05-3] Relative-location controls ---
+    control: |
+      * IDAT IPHA DIST
+           3    3  200
+      * OBSCC OBSCT
+            4     0
+      * ISTART ISOLV NSET
+             2     2    5
+      * NITER WTCCP WTCCS WRCC WDCC WTCTP WTCTS WRCT WDCT DAMP
+            4  0.01  0.01   -9   -9     1   0.5    6   20  100
+            4  0.15  0.05  0.8   10     1   0.5    3   15  100
+            4  0.25   0.1  0.5    8     1   0.4    2   12   90
+            4  0.35  0.15  0.3    6   0.9   0.3    1   10   90
+            4  0.35  0.15 0.15    5   0.8   0.3  0.5    8   80
+      * CID
+          0
+      * ID
+
+# ============================================================================
+# [06] BOOTSTRAP UNCERTAINTY
+# Output: results/06_bootstrap/
+# Setup:  Observation resampling of the existing relative-location network.
+# ============================================================================
+bootstrap:
+  # --- [06-1] Resampling ---
+  method: hypodd_resampling
+  samples: 3  # number of resampling trials; current validation requires at least 3
+  seed: 42
+
+  # --- [06-2] Completion and event coverage ---
+  iteration_timeout_s: 600  # positive integer seconds per trial; Inf disables the trial timeout
+  minimum_success_fraction: 0.8
+  minimum_event_fraction: 0.8
+
+# ============================================================================
+# [ENV] RUNTIME ENVIRONMENT
+# Output: No separate stage directory
+# Setup:  Empty environment name: use the current Python environment.
+# ============================================================================
+runtime:
+  seisbench_environment: ''  # empty: use the current Python environment

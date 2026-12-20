@@ -1,0 +1,79 @@
+{
+  "commit": "34e3f5be0669cfd2f3d62f917bb1bceeea40d17a",
+  "release": {
+    "url": "https://api.github.com/repos/AI4EPS/GaMMA/releases/434714044",
+    "assets_url": "https://api.github.com/repos/AI4EPS/GaMMA/releases/434714044/assets",
+    "upload_url": "https://uploads.github.com/repos/AI4EPS/GaMMA/releases/434714044/assets{?name,label}",
+    "html_url": "https://github.com/AI4EPS/GaMMA/releases/tag/v1.15.0",
+    "id": 434714044,
+    "author": {
+      "login": "zhuwq0",
+      "id": 75299929,
+      "node_id": "MDQ6VXNlcjc1Mjk5OTI5",
+      "avatar_url": "https://avatars.githubusercontent.com/u/75299929?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/zhuwq0",
+      "html_url": "https://github.com/zhuwq0",
+      "followers_url": "https://api.github.com/users/zhuwq0/followers",
+      "following_url": "https://api.github.com/users/zhuwq0/following{/other_user}",
+      "gists_url": "https://api.github.com/users/zhuwq0/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/zhuwq0/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/zhuwq0/subscriptions",
+      "organizations_url": "https://api.github.com/users/zhuwq0/orgs",
+      "repos_url": "https://api.github.com/users/zhuwq0/repos",
+      "events_url": "https://api.github.com/users/zhuwq0/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/zhuwq0/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "node_id": "RE_kwDOEuqB0M4Z6TW8",
+    "tag_name": "v1.15.0",
+    "target_commitish": "main",
+    "name": "v1.15.0",
+    "draft": false,
+    "immutable": false,
+    "prerelease": false,
+    "created_at": "2026-11-05T02:36:05Z",
+    "updated_at": "2026-11-05T02:37:59Z",
+    "published_at": "2026-11-05T02:37:59Z",
+    "assets": [],
+    "tarball_url": "https://api.github.com/repos/AI4EPS/GaMMA/tarball/v1.15.0",
+    "zipball_url": "https://api.github.com/repos/AI4EPS/GaMMA/zipball/v1.15.0",
+    "body": "min_station_support (default 0.3; 0 keeps every event) drops events that picks lined up by chance: events whose nearest reliable stations did not pick. On by default, so results change: fewer small events. Also fixes the deprecated dims = [\"x(km)\", \"y(km)\", \"z(km)\"] (#81)."
+  },
+  "files": [
+    {
+      "path": "LICENSE",
+      "git_blob_sha": "d9f0e2a3a7d96a2a588cd3e898a4c8929b2e267c"
+    },
+    {
+      "path": "gamma/__init__.py",
+      "git_blob_sha": "c802e987921a09bb669cb93527c195b817c1cf96"
+    },
+    {
+      "path": "gamma/_base.py",
+      "git_blob_sha": "ee6236b7309989c34c5563dd2e7fb9073f8062d3"
+    },
+    {
+      "path": "gamma/_bayesian_mixture.py",
+      "git_blob_sha": "dea57add33031b9294b47b9822185e2b15aecf5d"
+    },
+    {
+      "path": "gamma/_gaussian_mixture.py",
+      "git_blob_sha": "53bf446129266c7e092041ceaaef03a7f01b479d"
+    },
+    {
+      "path": "gamma/seismic_ops.py",
+      "git_blob_sha": "612ab56485f947489694c256be4d28300b6a12d5"
+    },
+    {
+      "path": "gamma/utils.py",
+      "git_blob_sha": "ae1b44552e6c223bf5f0c39a1f11aad4f3147fc3"
+    },
+    {
+      "path": "setup.py",
+      "git_blob_sha": "bc5582bb6d57191c7d88c7da3fd0bbb230c4ca1b"
+    }
+  ]
+}

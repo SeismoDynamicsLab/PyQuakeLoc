@@ -1,0 +1,24 @@
+absolute_uncertainty:
+  enabled: false
+  jackknife_sigma_multiplier: 1.95996398454
+  quality_grades:
+    rms_s:
+    - 0.15
+    - 0.3
+    - 0.5
+    horizontal_km:
+    - 1.0
+    - 2.5
+    - 5.0
+    depth_km:
+    - 2.0
+    - 5.0
+    - 10.0
+    gap_deg:
+    - 120.0
+    - 180.0
+    - 270.0
+    minimum_observations:
+    - 12
+    - 8
+    - 4

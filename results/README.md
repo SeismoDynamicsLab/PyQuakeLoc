@@ -1,0 +1,1 @@
+Results use stage/version folders: 01_pick/v01, 02_associate/v01, 03_absolute/v01, 04_magnitude/v01, 05_relocate/ct01 + cc01 + rel01, and 06_bootstrap/v01. Each computation version owns parameters.yaml and run.log. See ../docs/versions.md. No automatic timestamp directory is added.

@@ -1,0 +1,8 @@
+bootstrap:
+  enabled: true
+  method: hypodd_resampling
+  samples: 30
+  seed: 42
+  iteration_timeout_s: 600
+  minimum_success_fraction: 0.8
+  minimum_event_fraction: 0.8

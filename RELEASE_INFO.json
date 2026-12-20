@@ -1,0 +1,96 @@
+{
+  "name": "PyQuakeLoc",
+  "version": "1.0.0",
+  "kind": "general",
+  "installation": "online",
+  "default_sources": "official",
+  "optional_sources": [
+    "Tsinghua",
+    "custom"
+  ],
+  "waveforms_included": false,
+  "old_results_included": false,
+  "offline_dependency_collection_included": false,
+  "embedded_Python_included": false,
+  "native_mac_verified": false,
+  "linux_complete_environment_checks_passed": true,
+  "path_browser": {
+    "manual_input_retained": true,
+    "terminal_and_graphical": true,
+    "basic_and_advanced": true,
+    "does_not_move_or_create_files": true
+  },
+  "absolute_spawn_fix": {
+    "importable_worker_entrypoints": true,
+    "per_process_0d_1d_setup": true,
+    "actual_spawn_install_check": true,
+    "numerical_engine_changes": false,
+    "native_mac_verified": false
+  },
+  "macos_graphical_launcher": {
+    "app_bundle": true,
+    "native_first_start_chooser": true,
+    "existing_environment_verification_without_install": true,
+    "command_shortcuts_and_native_menu": true,
+    "font_size_preferences": true,
+    "linux_offscreen_checked": true,
+    "native_mac_verified": false,
+    "placeholder_shell_app_removed": true,
+    "first_entry": "PyQuakeLoc.app",
+    "native_app_generated_on_first_start": false,
+    "separate_repair_tool_required": false,
+    "confirmed_r2_applet_source_reused": true,
+    "integrated_first_start_validated_on_real_mac": false,
+    "user_confirmed_r2_applet_start": true,
+    "prebuilt_native_app_included": true,
+    "prebuilt_native_app_architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "native_entry_user_confirmed": true,
+    "app_original_signed_bytes_preserved": true,
+    "personal_environment_binding_included": false,
+    "repackaged_zip_tested_on_real_mac": false
+  },
+  "absolute_method_display_name": "PQL-AbsLoc",
+  "absolute_engine_configuration_key": "hypoinverse_style",
+  "distribution": "unified",
+  "supported_operating_systems": [
+    "Linux",
+    "macOS"
+  ],
+  "native_dependency_platform_detection": true,
+  "shared_processing_code": true,
+  "platform_specific_archives": false,
+  "release_updated": "2026-12-20",
+  "current_validation": {
+    "host": "Linux x86_64",
+    "real_macOS_retest": false
+  },
+  "interactive_workflow": {
+    "data_source_choices": [
+      "local",
+      "fdsn",
+      "existing_picks"
+    ],
+    "run_presets": [
+      "custom_range",
+      "hypodd_only",
+      "bootstrap"
+    ],
+    "distinct_ct_and_cc_input_versions": true,
+    "terminal_compact_navigation": true,
+    "graphical_preview_uses_current_settings": true,
+    "native_macOS_retest": false
+  },
+  "repository": "https://github.com/SeismoDynamicsLab/PyQuakeLoc",
+  "downloaded_models": [
+    "PhaseNet/stead/v2",
+    "OBSTransformer/obst2024/v1"
+  ],
+  "online_components": [
+    "GMMA==1.15.0",
+    "hypodd==0.2.1",
+    "relocDD-py@323071ac720ee0e5423592ede50be87bb8944db1"
+  ]
+}

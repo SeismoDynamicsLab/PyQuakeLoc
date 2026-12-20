@@ -1,0 +1,7 @@
+status: release
+project: pyquakeloc
+version: 1.0.0
+authors: [SeismoDynamicsLab]
+contact: "Linbo Hao <hao18648374280@gmail.com>, Xinrong Hou <houxinrongcsu@gmail.com>"
+repository: https://github.com/SeismoDynamicsLab/PyQuakeLoc
+own_code_license: MIT

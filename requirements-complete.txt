@@ -1,0 +1,11 @@
+# Complete supported workflow, including both user interfaces.
+-r requirements-seisbench.txt
+-r requirements-gamma.txt
+-r requirements-terminal.txt
+-r launcher/requirements.txt
+# GaMMA's pinned and compiled dependencies are checked before binding an environment.
+scikit-learn==1.7
+numba>=0.60,<1
+# New environments use CPU PyTorch by default; compatible existing builds are retained.
+torch>=2.2,<3
+packaging>=23,<26

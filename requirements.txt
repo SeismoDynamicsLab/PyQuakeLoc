@@ -1,0 +1,16 @@
+# Supported ranges; exact versions used for verification are in requirements-tested.txt.
+numpy>=1.26,<2
+pandas>=2.2,<3
+scipy>=1.13,<2
+PyYAML>=6,<7
+jsonschema>=4.23,<5
+obspy>=1.4.2,<1.5
+pyproj>=3.7,<4
+pyocto==0.1.8
+pyrocko>=2025.1.21,<2026
+tqdm>=4.66,<5
+matplotlib>=3.9,<4
+utm>=0.7,<0.9
+
+# ObsPy 1.4.x imports pkg_resources, removed in setuptools 82.
+setuptools>=68,<82

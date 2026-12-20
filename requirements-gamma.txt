@@ -1,0 +1,3 @@
+# Optional GaMMA 1.15.0 backend; run pip from the package root.
+-r requirements.txt
+GMMA==1.15.0

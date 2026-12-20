@@ -1,0 +1,26 @@
+pick:
+  enabled: true
+  engine: seisbench
+  model_dir: external/PhaseNet/model/190703-214543
+  format: sac
+  sac_glob: '*.sac'
+  highpass_filter_hz: 1.0
+  minimum_p_probability: 0.3
+  minimum_s_probability: 0.3
+  save_amplitude: true
+  batch_size: 20
+  seisbench:
+    event_loop_heartbeat_s: 0.05
+    model: PhaseNet
+    pretrained: stead
+    device: auto
+    cache_dir: ../results/.cache/seisbench
+    batch_size: 256
+    chunk_hours: 6.0
+    overlap_seconds: 60.0
+    output_sampling_rate_hz: 100.0
+    strict: false
+    flexible_horizontal_components: true
+    apply_highpass_filter: false
+    detection_threshold: null
+    pretrained_cache_dir: null

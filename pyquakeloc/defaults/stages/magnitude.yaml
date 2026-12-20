@@ -1,0 +1,63 @@
+magnitude:
+  response_download:
+    enabled: false
+    provider: auto
+  enabled: true
+  method: local_magnitude
+  md:
+    coefficients: null
+    channels:
+    - EHZ
+    - HHZ
+    filter_hz:
+    - 1.0
+    - 10.0
+    filter_padding_s: 15.0
+    termination_mode: noise_relative
+    noise_multiplier: 3.0
+    fixed_rms_velocity_m_s: null
+    noise_window_s: 20.0
+    noise_gap_s: 5.0
+    rms_window_s: 1.0
+    hold_s: 5.0
+    minimum_duration_s: 10.0
+    maximum_duration_s: 300.0
+    after_s_s: 5.0
+    overlap_guard_s: 2.0
+    minimum_snr: 5.0
+    station_corrections: {}
+    component_corrections: {}
+  response_file: null
+  relocated_only: false
+  workers: 1
+  remove_instrument_response: true
+  simulate_wood_anderson: true
+  wood_anderson_gain: 2080
+  attenuation_relation: hutton_boore_1987
+  waveform_layout: daily_sac
+  horizontal_component_pairs:
+  - - E
+    - N
+  - - '2'
+    - '1'
+  horizontal_amplitude_method: mean
+  response_minimum_station_coverage: 0.8
+  signal_window_s: 3.0
+  signal_start_before_s: 0.5
+  noise_window_s: 3.0
+  noise_gap_s: 0.5
+  minimum_snr: 3.0
+  minimum_distance_km: 1.0
+  maximum_distance_km: 200.0
+  minimum_stations: 2
+  station_outlier_mad_multiplier: 3.5
+  allow_p_pick_fallback: true
+  fallback_vp_km_s: 6.0
+  fallback_vs_km_s: 3.5
+  response_output: VEL
+  response_water_level: 60.0
+  response_prefilter_hz:
+  - 0.05
+  - 0.1
+  - 10.0
+  - 15.0
